@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Admin | insane 3.5</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lexend+Giga:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#1b1b1d; --mute:#7d8186; --bg:#f2f2f0; --lime:#d7f75b; --pink:#ffb3e1; --red:#e5484d; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 14px Inter, sans-serif; color: var(--ink); background: var(--bg); min-height: 100vh; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; cursor: pointer; }
+  h1, h2, h3, .tabs button, .btn, .logo { font-family: "Lexend Giga", sans-serif; letter-spacing: -.02em; }
+  .top { position: sticky; top: 0; z-index: 5; background: rgba(242,242,240,.9); backdrop-filter: blur(12px); }
+  .top__in { max-width: 1400px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .logo { font-weight: 600; font-size: 16px; }
+  .logo span { background: var(--ink); color: #fff; font-size: 11px; padding: 4px 9px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; }
+  .tabs { display: flex; gap: 4px; background: #fff; padding: 4px; border-radius: 99px; }
+  .tabs button { padding: 9px 16px; border-radius: 99px; font-size: 12px; }
+  .tabs button[aria-current="true"] { background: var(--ink); color: #fff; }
+  .tabs sup { opacity: .55; margin-left: 3px; }
+  .sp { flex: 1; }
+  .state { font-size: 12px; color: var(--mute); }
+  .state.dirty { color: var(--ink); }
+  .btn { padding: 11px 18px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #fff; white-space: nowrap; text-decoration: none; color: var(--ink); display: inline-block; transition: transform .15s; }
+  .btn:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .btn--ink:hover { background: #000; box-shadow: none; }
+  .btn--ink { background: var(--ink); color: #fff; }
+  .btn--lime { background: var(--lime); }
+  .btn--red { color: var(--red); }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 8px 24px 60px; }
+  .split { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+  .card { background: #fff; border-radius: 28px; padding: 18px; }
+  .side { position: sticky; top: 76px; max-height: calc(100vh - 92px); display: flex; flex-direction: column; gap: 10px; }
+  .side__tools { display: flex; gap: 8px; }
+  .side__tools input, .side__tools select { flex: 1; min-width: 0; }
+  .list { overflow-y: auto; display: grid; gap: 4px; margin: 0 -6px; padding: 0 6px; }
+  .item { display: flex; gap: 10px; align-items: center; text-align: left; padding: 6px; border-radius: 16px; width: 100%; }
+  .item:hover { background: var(--bg); }
+  .item[aria-current="true"] { background: var(--lime); }
+  .item__img { width: 44px; height: 54px; border-radius: 12px; background: var(--bg) center / cover; flex: none; }
+  .item b { display: block; font-weight: 600; font-size: 13px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item small { color: var(--mute); font-size: 11px; }
+  input, select, textarea { width: 100%; padding: 11px 13px; border-radius: 13px; border: 1.5px solid transparent; background: var(--bg); outline: none; transition: border-color .15s; }
+  input:focus, select:focus, textarea:focus { border-color: var(--ink); background: #fff; }
+  textarea { resize: vertical; min-height: 64px; line-height: 1.45; }
+  input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--ink); }
+  input[type=color] { padding: 3px; height: 42px; }
+  .ed__head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .ed__head h2 { font-size: 22px; font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .f { display: grid; gap: 5px; align-content: start; }
+  .f > span { font-size: 11px; color: var(--mute); font-weight: 500; }
+  .f--2 { grid-column: span 2; } .f--4 { grid-column: 1 / -1; }
+  .f--chk { display: flex; align-items: center; gap: 8px; padding-top: 18px; }
+  .img { display: flex; gap: 10px; align-items: stretch; }
+  .img__pv { width: 64px; height: 64px; border-radius: 12px; background: var(--bg) center / cover; flex: none; }
+  .img__in { flex: 1; display: grid; gap: 6px; }
+  .img__up { font-size: 11px; font-weight: 600; text-align: left; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .scene { display: grid; grid-template-columns: 200px 1fr; gap: 16px; margin-bottom: 16px; }
+  .scene__pv { aspect-ratio: 4/5; border-radius: 20px; background: var(--bg) center / cover; position: relative; }
+  .scene__pv button { position: absolute; left: 8px; bottom: 8px; right: 8px; background: rgba(255,255,255,.92); border-radius: 99px; padding: 8px; font-size: 12px; font-weight: 600; }
+  .prods { margin-top: 22px; }
+  .prods__h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .prods__h h3 { font-size: 15px; font-weight: 600; }
+  .prod { background: var(--bg); border-radius: 20px; padding: 14px; margin-bottom: 10px; }
+  .prod input, .prod select, .prod textarea { background: #fff; }
+  .prod__h { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 12px; font-weight: 600; }
+  .prod__h .sp { flex: 1; }
+  .ic { width: 32px; height: 32px; border-radius: 50%; background: #fff; font-size: 14px; }
+  .ic:hover { background: var(--lime); }
+  .ic--del:hover { background: var(--red); color: #fff; }
+  .empty { color: var(--mute); padding: 40px; text-align: center; }
+  .rows { display: grid; gap: 8px; }
+  .row { display: grid; grid-template-columns: 1fr 140px 60px 120px 36px; gap: 8px; align-items: center; background: var(--bg); padding: 8px; border-radius: 18px; }
+  .row input { background: #fff; }
+  .row--cast { grid-template-columns: 1fr 36px; }
+  .hint { font-size: 12px; color: var(--mute); line-height: 1.5; margin: 6px 0 14px; }
+  .ed__head .btn { background: var(--bg); }
+  @media (max-width: 1300px) { .state { display: none; } }
+  .toast { position: fixed; left: 50%; bottom: 24px; translate: -50% 0; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 99px; font-size: 13px; opacity: 0; transition: opacity .2s, transform .2s; transform: translateY(10px); pointer-events: none; z-index: 9; }
+  .toast.on { opacity: 1; transform: none; }
+  @media (max-width: 900px) {
+    .split { grid-template-columns: minmax(0, 1fr); } .split > *, .grid > *, .row > * { min-width: 0; }
+    .ed__head { flex-wrap: wrap; } .ed__head h2 { flex-basis: 100%; }
+    .tabs { order: 5; width: 100%; overflow-x: auto; scrollbar-width: none; } .tabs button { flex: none; }
+    .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .scene { grid-template-columns: minmax(0, 120px) minmax(0, 1fr); } .side { position: static; max-height: 360px; }
+    .grid { grid-template-columns: 1fr 1fr; } .scene { grid-template-columns: 120px 1fr; }
+    .row { grid-template-columns: 1fr 1fr; } .row > :last-child { justify-self: end; }
+    .top__in { padding: 10px 14px; } .wrap { padding: 8px 14px 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="top"><div class="top__in">
+  <div class="logo">insane 3.5<span>Admin</span></div>
+  <nav class="tabs"></nav>
+  <span class="sp"></span>
+  <span class="state">Otomatik kaydedilir</span>
+  <a class="btn" href="prototype.html" target="_blank">Siteyi aç ↗</a>
+  <button class="btn btn--lime" data-export>Dosyaları indir</button>
+  <button class="btn btn--red" data-reset title="Tarayıcıdaki değişiklikleri sil, dosyalardaki veriye dön">Sıfırla</button>
+</div></div>
+<div class="wrap"></div>
+<div class="toast"></div>
+
+<script src="data.js"></script>
+<script src="moodboard.js"></script>
+<script src="db.js"></script>
+<script>
+(() => {
+  const DB_KEY = "insane35:db", TAG_KEY = "insane35:proto-tags", PIN_KEY = "insane35:pins";
+  const $ = (q, r = document) => r.querySelector(q);
+  const clone = (x) => JSON.parse(JSON.stringify(x ?? null));
+  const slugify = (t) => String(t).toLocaleLowerCase("tr").replace(/[ıiİ]/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+
+  // ---- veri: dosyalar (+ varsa tarayıcıdaki değişiklikler) ----
+  const db = {
+    looks: clone(window.LOOKS) || [],
+    pins: clone(window.PINS) || [],
+    series: clone(window.SERIES_LIST) || [
+      { name: "Başkalarının Hayatı", slug: "bh", tint: "#ffe14d", aired: window.AIRED_EPISODES || 0 },
+      { name: "Yaprak Dökümü", slug: "yaprak-dokumu", tint: "#ffb3e1" },
+      { name: "Deha 17", slug: "deha-17", tint: "#8fb3ff" },
+      { name: "Muhteşem Yüzyıl", slug: "muhtesem-yuzyil", tint: "#ffd6b8" },
+      { name: "Uzak Şehir", slug: "uzak-sehir", tint: "#c9b8ff" },
+      { name: "Taşacak Bu Deniz", slug: "tasacak-bu-deniz", tint: "#c8f0d8" },
+    ],
+    cast: clone(window.CAST_LIST) || ["Hülya", "Neslihan", "Jale", "Mediha", "Sarp", "Erim", "Fikret"],
+  };
+  // eski prototipte yapılan karakter etiketlerini buraya taşı (artık sadece admin düzenler)
+  const tags = JSON.parse(localStorage.getItem(TAG_KEY) || "{}");
+  db.looks.forEach((l) => { if (tags[l.id]) l.character = tags[l.id]; });
+  const migrated = Object.keys(tags).length;
+
+  let saveT;
+  function save(quiet) {
+    clearTimeout(saveT);
+    saveT = setTimeout(() => {
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify({ ...db, aired: (db.series[0] || {}).aired }));
+        localStorage.removeItem(TAG_KEY); localStorage.removeItem(PIN_KEY);
+        const st = $(".state"); st.textContent = "Kaydedildi ✓ · " + new Date().toLocaleTimeString("tr", { hour: "2-digit", minute: "2-digit" }); st.classList.add("dirty");
+      } catch { toast("Tarayıcı hafızası doldu — resimleri link olarak ekle ya da 'Dosyaları indir'"); }
+    }, quiet ? 0 : 400);
+  }
+  if (migrated) save(true);
+
+  function toast(t) { const el = $(".toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2600); }
+
+  // resim yükle → küçült → data URL
+  function pickImage(cb) {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*";
+    inp.onchange = () => {
+      const file = inp.files[0]; if (!file) return;
+      const im = new Image();
+      im.onload = () => {
+        const w = Math.min(1000, im.width), c = document.createElement("canvas");
+        c.width = w; c.height = Math.round(im.height * w / im.width);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(im.src); cb(c.toDataURL("image/jpeg", .82));
+      };
+      im.src = URL.createObjectURL(file);
+    };
+    inp.click();
+  }
+
+  // ---- form alanları ----
+  // field: [key, label, type, opts]  type: text | area | num | url | sel | chk | img | color
+  function field(obj, [k, label, type = "text", opts], onChange, cls = "") {
+    const w = document.createElement("label");
+    w.className = "f " + cls;
+    if (type === "chk") {
+      w.className = "f f--chk " + cls;
+      w.innerHTML = `<input type="checkbox"><span></span>`;
+      const i = w.querySelector("input"); i.checked = obj[k] !== false;
+      i.onchange = () => { if (i.checked) delete obj[k]; else obj[k] = false; onChange(k); };
+      w.querySelector("span").textContent = label; return w;
+    }
+    w.innerHTML = `<span></span>`;
+    w.querySelector("span").textContent = label;
+    let i;
+    if (type === "area") i = document.createElement("textarea");
+    else if (type === "sel") { i = document.createElement("select"); (typeof opts === "function" ? opts() : opts).forEach(([v, t]) => { const o = new Option(t, v); i.add(o); }); }
+    else { i = document.createElement("input"); i.type = type === "num" ? "number" : type === "url" || type === "img" ? "text" : type === "color" ? "color" : "text"; if (type === "num") i.step = "any"; }
+    i.value = obj[k] ?? "";
+    const set = () => {
+      let v = i.value;
+      if (type === "num") v = v === "" ? null : +v;
+      if (v === "" || v == null) { if (k === "character") obj[k] = ""; else delete obj[k]; } else obj[k] = v;
+      onChange(k);
+    };
+    i.oninput = set; i.onchange = set;
+    if (type === "img") {
+      w.innerHTML = ""; w.className = "f " + cls;
+      const sp = document.createElement("span"); sp.textContent = label; w.appendChild(sp);
+      const box = document.createElement("div"); box.className = "img";
+      box.innerHTML = `<div class="img__pv"></div><div class="img__in"></div>`;
+      const pv = box.querySelector(".img__pv");
+      const upd = () => (pv.style.backgroundImage = obj[k] ? `url("${obj[k]}")` : "");
+      i.placeholder = "assets/... ya da https://...";
+      if (String(i.value).startsWith("data:")) { i.value = "(yüklenen resim)"; i.disabled = true; }
+      const up = document.createElement("button"); up.type = "button"; up.className = "img__up"; up.textContent = "Bilgisayardan yükle";
+      up.onclick = () => pickImage((d) => { obj[k] = d; i.value = "(yüklenen resim)"; i.disabled = true; upd(); onChange(k); });
+      i.addEventListener("input", upd);
+      box.querySelector(".img__in").append(i, up); w.appendChild(box); upd();
+      return w;
+    }
+    w.appendChild(i);
+    return w;
+  }
+
+  // ---- sekmeler ----
+  const TABS = [
+    ["looks", "Görünümler", () => db.looks.length],
+    ["pins", "Moodboard", () => db.pins.length],
+    ["series", "Diziler", () => db.series.length],
+    ["cast", "Karakterler", () => db.cast.length],
+  ];
+  let tab = location.hash.slice(1) || "looks", sel = {}, q = "", fSeries = "";
+  function tabs() {
+    $(".tabs").innerHTML = "";
+    TABS.forEach(([k, t, n]) => {
+      const b = document.createElement("button");
+      b.innerHTML = `${t}<sup>${n()}</sup>`; b.setAttribute("aria-current", k === tab);
+      b.onclick = () => { tab = k; history.replaceState(null, "", "#" + k); draw(); };
+      $(".tabs").appendChild(b);
+    });
+  }
+  function draw() { tabs(); ({ looks: drawItems, pins: drawItems, series: drawSeries, cast: drawCast })[tab](); }
+
+  // ---- görünümler + pinler (liste + editör) ----
+  const CFG = {
+    looks: {
+      arr: () => db.looks, img: "scene", name: "görünüm",
+      sub: (l) => `${l.series || "—"} · ${l.episode ? l.episode + ". bölüm" : "bölüm yok"}${l.character ? " · " + l.character : ""}`,
+      blank: () => ({ id: "", series: (db.series[0] || {}).name || "", episode: (db.series[0] || {}).aired || 1, character: "", title: "Yeni görünüm", description: "", scene: "", scenePosition: "50% 25%", products: [] }),
+      fields: [
+        ["title", "Başlık (satır atlamak için Enter)", "area", null, "f--4"],
+        ["description", "Açıklama", "area", null, "f--4"],
+        ["series", "Dizi", "sel", () => db.series.map((s) => [s.name, s.name])],
+        ["episode", "Bölüm", "num"],
+        ["character", "Karakter", "sel", () => [["", "Etiketsiz"], ...db.cast.map((c) => [c, c])]],
+        ["id", "ID (linkte görünür)"],
+        ["source", "Kaynak linki (TikTok vb.)", "url", null, "f--2"],
+        ["scenePosition", "Resim odağı (örn. 50% 25%)", "text", null, "f--2"],
+      ],
+      pfields: [
+        ["brand", "Marka"], ["name", "Ürün adı", "text", null, "f--2"], ["price", "Fiyat (TL)", "num"],
+        ["url", "Ürün linki", "url", null, "f--2"], ["domain", "Site adı (boşsa linkten)"], ["available", "Stokta var", "chk"],
+        ["image", "Ürün resmi", "img", null, "f--4"],
+      ],
+    },
+    pins: {
+      arr: () => db.pins, img: "image", name: "pin",
+      sub: (p) => `${(p.products || []).length} ürün · ${(p.products || []).some((x) => x.match === "ayni") ? "aynısı var" : "benzeri"}`,
+      blank: () => ({ id: "", title: "Yeni pin", description: "", image: "", source: "", products: [] }),
+      fields: [
+        ["title", "Başlık", "text", null, "f--4"],
+        ["description", "Açıklama", "area", null, "f--4"],
+        ["source", "Pinterest linki", "url", null, "f--2"],
+        ["id", "ID (linkte görünür)", "text", null, "f--2"],
+      ],
+      pfields: [
+        ["match", "Eşleşme", "sel", [["ayni", "Aynısı"], ["benzer", "Benzeri"]]],
+        ["brand", "Marka"], ["name", "Ürün adı", "text", null, "f--2"],
+        ["url", "Ürün linki", "url", null, "f--2"], ["price", "Fiyat (TL)", "num"], ["available", "Stokta var", "chk"],
+        ["image", "Ürün resmi (boşsa pin resmi)", "img", null, "f--4"],
+      ],
+    },
+  };
+  const ensureId = (o, arr, kind) => {
+    if (o.id && arr.filter((x) => x.id === o.id).length === 1) return;
+    const base = kind === "looks" ? (o.episode ? `E${String(o.episode).padStart(2, "0")}` : "G") : slugify(o.title || "pin") || "pin";
+    let n = 1, id = kind === "looks" ? `${base}-${n}` : base;
+    while (arr.some((x) => x !== o && x.id === id)) id = kind === "looks" ? `${base}-${++n}` : `${base}-${++n}`;
+    o.id = id;
+  };
+
+  function drawItems() {
+    const C = CFG[tab], arr = C.arr();
+    if (!sel[tab] || !arr.includes(sel[tab])) sel[tab] = arr[0] || null;
+    $(".wrap").innerHTML = `<div class="split"><aside class="card side">
+        <div class="side__tools"><input type="search" placeholder="Ara..." class="q">${tab === "looks" ? `<select class="fs"><option value="">Tüm diziler</option></select>` : ""}</div>
+        <button class="btn btn--ink" data-new>+ Yeni ${C.name}</button>
+        <div class="list"></div></aside><section class="card ed"></section></div>`;
+    const qi = $(".q"); qi.value = q; qi.oninput = () => { q = qi.value; list(); };
+    const fs = $(".fs");
+    if (fs) { db.series.forEach((s) => fs.add(new Option(s.name, s.name))); fs.value = fSeries; fs.onchange = () => { fSeries = fs.value; list(); }; }
+    $("[data-new]").onclick = () => { const o = C.blank(); arr.unshift(o); ensureId(o, arr, tab); sel[tab] = o; save(); draw(); $(".ed textarea, .ed input")?.focus(); };
+    function list() {
+      const box = $(".list"); box.innerHTML = "";
+      const ql = q.toLocaleLowerCase("tr");
+      const items = arr.filter((o) => (!fSeries || tab !== "looks" || o.series === fSeries) && (!ql || JSON.stringify([o.title, o.id, o.character, (o.products || []).map((p) => [p.brand, p.name])]).toLocaleLowerCase("tr").includes(ql)));
+      if (!items.length) box.innerHTML = `<p class="empty">Sonuç yok</p>`;
+      items.forEach((o) => {
+        const b = document.createElement("button"); b.className = "item"; b.setAttribute("aria-current", o === sel[tab]);
+        b.innerHTML = `<span class="item__img"></span><span><b></b><small></small></span>`;
+        b.querySelector(".item__img").style.backgroundImage = o[C.img] ? `url("${o[C.img]}")` : "";
+        b.querySelector("b").textContent = (o.title || "(başlıksız)").replace(/\n/g, " ");
+        b.querySelector("small").textContent = C.sub(o);
+        b.onclick = () => { sel[tab] = o; list(); editor(); };
+        box.appendChild(b);
+      });
+      list.refresh = list;
+    }
+    list(); editor();
+
+    function editor() {
+      const ed = $(".ed"), o = sel[tab];
+      if (!o) { ed.innerHTML = `<p class="empty">Henüz ${C.name} yok. “+ Yeni ${C.name}” ile başla.</p>`; return; }
+      const link = tab === "looks" ? "#g=" + o.id : "#p=" + o.id;
+      ed.innerHTML = `<div class="ed__head"><h2></h2><a class="btn" target="_blank" href="prototype.html${link}">Sitede gör ↗</a><button class="btn" data-dup>Kopyala</button><button class="btn btn--red" data-del>Sil</button></div>
+        <div class="scene"><div class="scene__pv"><button type="button" data-up>Resim yükle</button></div><div class="grid"></div></div>
+        <div class="prods"><div class="prods__h"><h3>Ürünler</h3><button class="btn btn--lime" data-addp>+ Ürün ekle</button></div><div class="plist"></div></div>`;
+      const h2 = $("h2", ed), pv = $(".scene__pv", ed);
+      const head = () => { h2.textContent = (o.title || "(başlıksız)").replace(/\n/g, " "); pv.style.backgroundImage = o[C.img] ? `url("${o[C.img]}")` : ""; pv.style.backgroundPosition = o.scenePosition || "center"; };
+      head();
+      const changed = (k) => { if (k === "id") ensureId(o, arr, tab); head(); save(); list(); tabs(); };
+      const g = $(".grid", ed);
+      g.appendChild(field(o, [C.img, tab === "looks" ? "Sahne resmi" : "Pinterest resmi", "img"], changed, "f--4"));
+      C.fields.forEach(([k, l, t, op, cls]) => g.appendChild(field(o, [k, l, t, op], changed, cls)));
+      $("[data-up]", ed).onclick = () => pickImage((d) => { o[C.img] = d; editor(); changed(C.img); });
+      $("[data-del]", ed).onclick = () => { if (!confirm(`Bu ${C.name} silinsin mi?`)) return; arr.splice(arr.indexOf(o), 1); sel[tab] = null; save(); draw(); toast("Silindi"); };
+      $("[data-dup]", ed).onclick = () => { const c = clone(o); c.id = ""; c.title = (c.title || "") + " (kopya)"; arr.splice(arr.indexOf(o) + 1, 0, c); ensureId(c, arr, tab); sel[tab] = c; save(); draw(); toast("Kopyalandı"); };
+      o.products = o.products || [];
+      const plist = $(".plist", ed);
+      const prods = () => {
+        plist.innerHTML = o.products.length ? "" : `<p class="hint">Henüz ürün yok.</p>`;
+        o.products.forEach((p, i) => {
+          const box = document.createElement("div"); box.className = "prod";
+          box.innerHTML = `<div class="prod__h">Ürün ${i + 1}<span class="sp"></span><button class="ic" data-u title="Yukarı">↑</button><button class="ic" data-d title="Aşağı">↓</button><button class="ic ic--del" data-x title="Sil">×</button></div><div class="grid"></div>`;
+          const pg = $(".grid", box);
+          C.pfields.forEach(([k, l, t, op, cls]) => pg.appendChild(field(p, [k, l, t, op], (key) => { if (key === "url" && !p.domain) { /* site adı linkten */ } save(); list(); }, cls)));
+          const mv = (d) => { const j = i + d; if (j < 0 || j >= o.products.length) return; [o.products[i], o.products[j]] = [o.products[j], o.products[i]]; save(); prods(); };
+          $("[data-u]", box).onclick = () => mv(-1); $("[data-d]", box).onclick = () => mv(1);
+          $("[data-x]", box).onclick = () => { if (!confirm("Ürün silinsin mi?")) return; o.products.splice(i, 1); save(); prods(); list(); };
+          plist.appendChild(box);
+        });
+      };
+      prods();
+      $("[data-addp]", ed).onclick = () => { o.products.push(tab === "pins" ? { match: "ayni", brand: "", name: "", url: "", price: null } : { brand: "", name: "", url: "", price: null, lang: "tr" }); save(); prods(); list(); plist.lastElementChild.querySelector("input")?.focus(); };
+    }
+  }
+
+  // ---- diziler ----
+  function drawSeries() {
+    $(".wrap").innerHTML = `<section class="card"><div class="ed__head"><h2>Diziler</h2><button class="btn btn--ink" data-new>+ Yeni dizi</button></div>
+      <p class="hint">Bir diziye en az bir görünüm eklenince sitede sayfası açılır; yoksa “Yakında” görünür. Bölüm sayısı = yayınlanmış bölüm.</p>
+      <div class="rows"></div></section>`;
+    const rows = $(".rows");
+    db.series.forEach((s, i) => {
+      const r = document.createElement("div"); r.className = "row";
+      const n = db.looks.filter((l) => l.series === s.name).length;
+      r.append(
+        field(s, ["name", `Dizi adı · ${n} görünüm`], (k) => { save(); }),
+        field(s, ["slug", "Link adı (#dizi/...)"], () => save()),
+        field(s, ["tint", "Renk", "color"], () => save()),
+        field(s, ["aired", "Yayınlanan bölüm", "num"], () => save()),
+      );
+      const nameIn = r.querySelector("input"); const old = { v: s.name };
+      nameIn.addEventListener("change", () => { db.looks.forEach((l) => { if (l.series === old.v) l.series = s.name; }); if (!s.slug) s.slug = slugify(s.name); old.v = s.name; save(); });
+      const x = document.createElement("button"); x.className = "ic ic--del"; x.textContent = "×"; x.title = "Sil";
+      x.onclick = () => { if (n && !confirm(`${s.name} dizisinde ${n} görünüm var. Görünümler silinmez ama dizisiz kalır. Devam?`)) return; db.series.splice(i, 1); save(); draw(); };
+      r.appendChild(x); rows.appendChild(r);
+    });
+    $("[data-new]").onclick = () => { db.series.push({ name: "Yeni dizi", slug: "yeni-dizi-" + (db.series.length + 1), tint: "#d7f75b", aired: 1 }); save(); draw(); rows.lastElementChild?.querySelector("input")?.select(); };
+  }
+
+  // ---- karakterler ----
+  function drawCast() {
+    $(".wrap").innerHTML = `<section class="card" style="max-width:640px"><div class="ed__head"><h2>Karakterler</h2><button class="btn btn--ink" data-new>+ Yeni karakter</button></div>
+      <p class="hint">Görünümlerde “Karakter” seçeneği bu listeden gelir. Adı değiştirince o karaktere bağlı görünümler de güncellenir.</p><div class="rows"></div></section>`;
+    const rows = $(".rows");
+    db.cast.forEach((c, i) => {
+      const r = document.createElement("div"); r.className = "row row--cast";
+      const n = db.looks.filter((l) => l.character === c).length;
+      const obj = { v: c };
+      r.appendChild(field(obj, ["v", `${n} görünüm`], () => { const nv = (obj.v || "").trim(); if (!nv) return; db.looks.forEach((l) => { if (l.character === db.cast[i]) l.character = nv; }); db.cast[i] = nv; save(); }));
+      const x = document.createElement("button"); x.className = "ic ic--del"; x.textContent = "×";
+      x.onclick = () => { if (!confirm(`${c} silinsin mi? ${n ? n + " görünüm etiketsiz kalır." : ""}`)) return; db.looks.forEach((l) => { if (l.character === c) l.character = ""; }); db.cast.splice(i, 1); save(); draw(); };
+      r.appendChild(x); rows.appendChild(r);
+    });
+    $("[data-new]").onclick = () => { db.cast.push("Yeni karakter"); save(); draw(); rows.lastElementChild?.querySelector("input")?.select(); };
+  }
+
+  // ---- dışa aktar / sıfırla ----
+  const dl = (name, text) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" })); a.download = name; a.click(); };
+  $("[data-export]").onclick = () => {
+    const stamp = new Date().toLocaleString("tr");
+    dl("data.js", `// insane 3.5 — admin panelinden dışa aktarıldı (${stamp})\nwindow.AIRED_EPISODES = ${JSON.stringify((db.series[0] || {}).aired || 0)};\nwindow.SERIES_LIST = ${JSON.stringify(db.series, null, 2)};\nwindow.CAST_LIST = ${JSON.stringify(db.cast)};\nwindow.LOOKS = ${JSON.stringify(db.looks, null, 2)};\n`);
+    setTimeout(() => dl("moodboard.js", `// insane 3.5 — moodboard pinleri (${stamp})\nwindow.PINS = ${JSON.stringify(db.pins, null, 2)};\n`), 400);
+    toast("data.js ve moodboard.js indirildi → site/ klasöründekilerin yerine koy");
+  };
+  $("[data-reset]").onclick = () => {
+    if (!confirm("Tarayıcıdaki tüm admin değişiklikleri silinecek ve dosyalardaki veriye dönülecek. Emin misin?")) return;
+    localStorage.removeItem(DB_KEY); location.reload();
+  };
+  draw();
+})();
+</script>
+</body>
+</html>
