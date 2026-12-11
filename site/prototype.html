@@ -799,6 +799,13 @@
   /* kaydırma kilidi: html overflow-x:clip olduğu için kilit html üzerinde olmalı */
   html:has(body.open), html:has(body.sheet-on) { overflow: hidden; }
   @media (min-width: 1025px) { html:has(body.view-look) { overflow: hidden; } }
+
+  /* nereden alabilirsin — çoklu mağaza */
+  .shops { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .shops p { width: 100%; font: 11px Inter; color: var(--mute); margin: 0 0 2px; }
+  .shop { display: inline-flex; align-items: center; gap: 8px; background: #fff; border-radius: 99px; padding: 8px 12px; font: 600 11px "Lexend Giga"; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px #e4e4e0; transition: box-shadow .15s, background .15s; }
+  .prod .shop__p { display: inline; margin: 0; font: 600 11px Inter; text-transform: none; color: var(--ink); background: var(--lime); padding: 2px 7px; border-radius: 99px; }
+  @media (hover: hover) { .shop:hover { box-shadow: inset 0 0 0 1.5px var(--ink); } }
 </style>
 </head>
 <body>
@@ -1059,7 +1066,26 @@ merak ediyorsun?</h1>
     a.querySelector("b").textContent = p.brand || "";
     a.querySelector("span").textContent = p.name || "";
     a.querySelector("em").textContent = (p.price != null ? fmt(p.price) : "Fiyat yok") + ((p.domain || host(p.url || "")) ? "  ·  " + (p.domain || host(p.url)) + " ↗" : "");
-    return a;
+    // birden fazla satış yeri: satır link olmaz, mağaza etiketleri çıkar
+    const shops = [p.url && { name: p.domain || host(p.url), url: p.url, price: p.price }, ...(p.shops || []).filter((x) => x && x.url).map((x) => ({ ...x, name: x.name || host(x.url) }))].filter(Boolean);
+    if (shops.length < 2) return a;
+    const d = document.createElement("div");
+    d.className = "prod prod--multi";
+    d.innerHTML = a.innerHTML;
+    const prices = shops.map((x) => x.price).filter((x) => typeof x === "number");
+    d.querySelector("em").textContent = prices.length ? fmt(Math.min(...prices)) + "'den başlayan fiyatlarla" : "";
+    const box = document.createElement("div");
+    box.className = "shops";
+    box.innerHTML = `<p>Nereden alabilirsin · ${shops.length} mağaza</p>`;
+    shops.forEach((x) => {
+      const l = document.createElement("a");
+      l.className = "shop"; l.href = x.url; l.target = "_blank"; l.rel = "noopener";
+      l.textContent = x.name + " ↗";
+      if (typeof x.price === "number") { const pr = document.createElement("span"); pr.className = "shop__p"; pr.textContent = fmt(x.price); l.prepend(pr); }
+      box.appendChild(l);
+    });
+    d.appendChild(box);
+    return d;
   }
 
   // SEO: başlık + açıklama (gerçek sitede bunlar sunucuda üretilmeli)
