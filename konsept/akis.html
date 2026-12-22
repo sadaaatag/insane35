@@ -58,6 +58,9 @@ img{display:block}
 .pt .x{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:center;padding:2px 0}
 .pt.more{display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--ink);font-weight:700}
 .total{font-size:12px;font-weight:600;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.foot{align-self:stretch;display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:12px;font-weight:600;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.foot .sn{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foot .total{flex:none}
 
 /* yüzen menü */
 .nav{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;justify-content:space-between;height:64px;padding:6px;border-radius:99px;background:var(--nav);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:var(--ink);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
@@ -238,11 +241,10 @@ img{display:block}
       <div class="shade"></div>
       ${dpHTML(l)}
       <div class="meta">
-        <div class="cap"><p class="k">${l.episode}. bölüm · ${esc(l.series)}</p><h2>${esc(l.title)}</h2></div>
         <div class="row">
           <button class="save" type="button" data-save="${esc(l.id)}" aria-pressed="${on}">${on ? "Kaydedildi" : "Görünümü kaydet"} ${heart}</button>
           <div class="tray" role="list" aria-label="Görünümdeki parçalar">${show.map((p, j) => `<button class="pt${p.available === false ? " so" : ""}" type="button" role="listitem" data-prod="${esc(l.id)}" data-i="${j}" aria-label="${esc(p.brand + " " + p.name + (p.available === false ? ", stokta yok" : TL(p.price) ? ", " + TL(p.price) : ""))}"><img src="${esc(IMG(p.image))}" alt="" loading="lazy">${p.available === false ? '<span class="x">Stokta yok</span>' : ""}</button>`).join("")}${more > 0 ? `<button class="pt more" type="button" data-prod="${esc(l.id)}" data-i="4" aria-label="${more} parça daha">+${more}</button>` : ""}</div>
-          <p class="total">${ps.length} parça${t ? " · " + TL(t) : ""}</p>
+          <div class="foot"><span class="sn">${esc(l.series)} · ${l.episode}. bölüm</span><span class="total">${ps.length} parça${t ? " · " + TL(t) : ""}</span></div>
         </div>
       </div>
     </section>`;
