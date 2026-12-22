@@ -170,6 +170,78 @@ img{display:block}
   .arrows button{background:rgba(0,0,0,.35)}
   .end{padding-right:460px}
 }
+/* ===== sayfalar: Keşfet / Ara / Diziler / Dolabım (aynı koyu, cam stil) ===== */
+.page{position:absolute;inset:0;z-index:4;display:none;overflow-y:auto;background:#0b0b0c;padding:calc(70px + env(safe-area-inset-top)) 16px calc(112px + env(safe-area-inset-bottom));scrollbar-width:none;overscroll-behavior:contain}
+.page::-webkit-scrollbar{display:none}
+.page.on{display:block}
+.page .in{max-width:1180px;margin:0 auto}
+.stage.pg .top{background:linear-gradient(#0b0b0c 55%,rgba(11,11,12,0));padding-bottom:18px}
+.stage.pg .epchip,.stage.pg + .arrows{display:none}
+.pg-h{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.pg-s{font-size:13px;opacity:.7;margin-top:4px}
+.pg-s.rc{margin:16px 0 10px}
+.sec{margin-top:30px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.sec-h h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.sec-h button{font-size:13px;font-weight:500;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.hero{position:relative;display:block;width:100%;aspect-ratio:3/4;margin-top:18px;border-radius:4px;overflow:hidden;text-align:left;background:#1a1a1c}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .hg{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.8))}
+.hero .hc{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}
+.hero .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.hero b{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.hero .hp{display:flex;align-items:center;gap:4px;margin-top:6px}
+.hero .hp img{width:44px;height:50px;background:#fff;object-fit:contain;padding:3px;border-radius:2px}
+.hero .hp em{font-style:normal;font-size:12px;font-weight:600;margin-left:8px}
+.hero:hover,.lc:hover,.ser:hover{outline:2px solid #fff;outline-offset:-2px}
+.hrow{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.hrow>*{scroll-snap-align:start;min-width:0}
+.lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lc{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#1a1a1c;text-align:left}
+.lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lc .lb{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;flex-direction:column;gap:2px}
+.lc .lb b{font-size:13px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lc .lb small{font-size:11px;opacity:.8}
+.gchips{display:flex;flex-wrap:wrap;gap:8px}
+.gchip{height:40px;padding:0 14px;border:1px solid var(--edge);background:var(--glass2);border-radius:4px;font-size:14px;font-weight:500}
+.gchip small{opacity:.6;margin-left:4px;font-size:12px}
+.gchip:hover{border-color:#fff}
+.gchip.on{background:#fff;color:var(--ink);border-color:#fff}
+.eps{margin:16px 0}
+.sbox{display:flex;align-items:center;gap:10px;height:54px;margin:16px 0 12px;padding:0 16px;background:var(--glass2);border:1px solid var(--edge);border-radius:4px}
+.sbox:focus-within{border-color:#fff}
+.sbox input{flex:1;min-width:0;height:100%;font-size:16px;color:#fff}
+.sbox input::placeholder{color:rgba(255,255,255,.55)}
+.slist{display:flex;flex-direction:column;gap:8px}
+.page>.in>.slist{margin-top:18px}
+.ser{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 8px;border:1px solid var(--edge);background:var(--glass2);border-radius:4px;text-align:left}
+.ser img,.ser .ph{width:72px;height:96px;border-radius:2px;object-fit:cover}
+.ser .ph{display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:24px;font-weight:700;opacity:.5}
+.ser b{display:block;font-size:16px;font-weight:600}
+.ser small{display:block;font-size:12px;opacity:.7;margin-top:2px}
+.ser i{font-style:normal;font-size:24px;opacity:.7}
+.ser.soon{grid-template-columns:72px minmax(0,1fr);opacity:.7}
+.back{font-size:14px;font-weight:500;opacity:.8;margin-bottom:10px;height:36px}
+.pempty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 12px}
+.pempty b{font-size:18px}
+.pempty p{opacity:.7;max-width:300px}
+.wbtn{margin-top:8px;height:44px;padding:0 18px;background:#fff;color:var(--ink);border-radius:4px;font-weight:600}
+.nav .home{font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+@media (min-width:700px){
+  .hrow{grid-auto-columns:200px}
+  .lgrid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+  .page{padding-left:28px;padding-right:28px}
+}
+@media (min-width:1025px){
+  .hero{aspect-ratio:auto;height:min(62vh,560px)}
+  .hero>img{object-fit:contain;object-position:right center!important;background:radial-gradient(circle at 70% 50%,#2a2a2e,#121214)}
+  .hero .hc{left:40px;bottom:40px;max-width:46%}
+  .hero b{font-size:40px}
+  .hero .hg{background:linear-gradient(to right,rgba(0,0,0,.75),transparent 60%)}
+  .slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+  .stage.pg .nav{left:50%}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -177,16 +249,17 @@ img{display:block}
 <div class="amb" id="amb" aria-hidden="true"></div>
 <div class="stage">
   <header class="top">
-    <a class="logo" href="landing.html" aria-label="insane 3.5 ana sayfa">insane<span>3.5</span></a>
+    <a class="logo" href="#kesfet" data-view="kesfet" aria-label="insane 3.5 ana sayfa">insane<span>3.5</span></a>
     <span class="epchip" id="epchip"></span>
   </header>
   <main class="feed" id="feed" aria-label="Görünüm akışı"></main>
+  <section class="page" id="page" aria-live="polite"></section>
   <nav class="nav" aria-label="Menü">
-    <a class="home" href="landing.html">Keşfet</a>
-    <button class="on" type="button" data-top aria-label="Akış" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M4 8v9M20 8v9"/><path d="m10.5 10 4 2.5-4 2.5z" fill="currentColor"/></svg></button>
-    <button type="button" data-open="ara" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6M3 12h4M3 17h6"/><circle cx="15" cy="12" r="5"/><path d="m19 16 3 3"/></svg></button>
-    <a href="ideal.html#dizi" aria-label="Diziler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4M8 21h8"/></svg></a>
-    <button type="button" data-open="dolap" aria-label="Dolabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="dot" id="dot" hidden></span></button>
+    <button class="home" type="button" data-view="kesfet">Keşfet</button>
+    <button class="on" type="button" data-view="akis" aria-label="Akış" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M4 8v9M20 8v9"/><path d="m10.5 10 4 2.5-4 2.5z" fill="currentColor"/></svg></button>
+    <button type="button" data-view="ara" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6M3 12h4M3 17h6"/><circle cx="15" cy="12" r="5"/><path d="m19 16 3 3"/></svg></button>
+    <button type="button" data-view="diziler" aria-label="Diziler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4M8 21h8"/></svg></button>
+    <button type="button" data-view="dolap" aria-label="Dolabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="dot" id="dot" hidden></span></button>
   </nav>
 </div>
 <div class="arrows" aria-hidden="false"><button type="button" data-step="-1" aria-label="Önceki görünüm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-step="1" aria-label="Sonraki görünüm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button></div>
@@ -213,8 +286,11 @@ img{display:block}
   const LOOKS = (window.LOOKS || []).filter((l) => l && l.scene).slice().sort((a, b) => (+b.episode || 0) - (+a.episode || 0));
   const byId = (id) => LOOKS.find((l) => l.id === id);
   const total = (l) => { const ps = l.products || []; return ps.length && ps.every((p) => p.price != null && p.available !== false) ? ps.reduce((a, p) => a + +p.price, 0) : null; };
-  let saved = store.get("insane35:dolap", []), cur = null, lastFocus = null;
-  const feed = $("#feed"), sheet = $("#sheet"), shIn = $("#shIn"), scrim = $("#scrim");
+  let saved = store.get("insane35:dolap", []), cur = null, lastFocus = null, view = "akis", vArg = null, qv = "";
+  const feed = $("#feed"), sheet = $("#sheet"), shIn = $("#shIn"), scrim = $("#scrim"), page = $("#page"), stage = $(".stage");
+  const slug = (t) => String(t).toLocaleLowerCase("tr").replace(/ı/g, "i").replace(/ş/g, "s").replace(/ğ/g, "g").replace(/ü/g, "u").replace(/ö/g, "o").replace(/ç/g, "c").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const SERIES = [...new Set(LOOKS.map((l) => l.series)), ...["Yaprak Dökümü", "Deha 17", "Uzak Şehir", "Taşacak Bu Deniz"].filter((n) => !LOOKS.some((l) => l.series === n))]
+    .map((name) => ({ name, slug: slug(name), looks: LOOKS.filter((l) => l.series === name) }));
 
   /* ---------- akış ---------- */
   function rowHTML(p, j, cls) {
@@ -257,7 +333,7 @@ img{display:block}
     if (cur === id) return; cur = id; const l = byId(id);
     $("#epchip").textContent = `${l.episode}. bölüm`;
     $("#amb").style.backgroundImage = `url("${IMG(l.scene)}")`;
-    history.replaceState(null, "", "#g=" + encodeURIComponent(id));
+    if (view === "akis") history.replaceState(null, "", "#g=" + encodeURIComponent(id));
   }
   function go(id, smooth) { const el = feed.querySelector(`.reel[data-id="${CSS.escape(id)}"]`); if (el) feed.scrollTo({ top: el.offsetTop, behavior: smooth ? "smooth" : "auto" }); }
   function step(d) { const rs = $$(".reel", feed), i = Math.round(feed.scrollTop / feed.clientHeight); const n = rs[Math.max(0, Math.min(rs.length - 1, i + d))]; if (n) feed.scrollTo({ top: n.offsetTop, behavior: "smooth" }); }
@@ -266,6 +342,7 @@ img{display:block}
   function syncSave() {
     $$("[data-save]").forEach((b) => { const on = saved.includes(b.dataset.save); b.setAttribute("aria-pressed", on); b.innerHTML = (on ? "Kaydedildi " : "Görünümü kaydet ") + heart; });
     const d = $("#dot"); d.hidden = !saved.length; d.textContent = saved.length;
+    if (view === "dolap") renderPage();
   }
   function toggleSave(id) {
     const on = saved.includes(id); saved = on ? saved.filter((x) => x !== id) : [...saved, id]; store.set("insane35:dolap", saved); syncSave();
@@ -278,7 +355,7 @@ img{display:block}
     lastFocus = document.activeElement; shIn.innerHTML = html; sheet.classList.add("on"); scrim.classList.add("on");
     setTimeout(() => { const f = focusSel ? $(focusSel, sheet) : $(".xb", sheet); f && f.focus(); }, 60);
   }
-  function closeSheet() { sheet.classList.remove("on"); scrim.classList.remove("on"); lastFocus && lastFocus.focus && lastFocus.focus(); }
+  function closeSheet(quiet) { if (!sheet.classList.contains("on")) return; sheet.classList.remove("on"); scrim.classList.remove("on"); if (quiet !== true && lastFocus && lastFocus.focus) lastFocus.focus(); }
   const head = (t, sub) => `<div class="sh-h"><div><h3 id="shT">${t}</h3>${sub ? `<small>${sub}</small>` : ""}</div><button class="xb" type="button" data-close aria-label="Kapat">${xI}</button></div>`;
 
   function prodSheet(id, i) {
@@ -288,20 +365,71 @@ img{display:block}
     const r = $("#pr-" + Math.min(i, (l.products || []).length - 1), sheet);
     if (r && i > 0) { r.scrollIntoView({ block: "start" }); r.classList.add("hl"); }
   }
-  function gridHTML(ls) { return ls.length ? `<div class="grid">${ls.map((l) => `<button class="gi" type="button" data-goto="${esc(l.id)}"><img src="${esc(IMG(l.scene))}" style="object-position:${esc(l.scenePosition || "50% 30%")}" alt="" loading="lazy"><span>${esc(one(l.title))}</span></button>`).join("")}</div>` : ""; }
-  function searchSheet() {
-    const cnt = {}; LOOKS.forEach((l) => (l.products || []).forEach((p) => (cnt[p.brand] = (cnt[p.brand] || 0) + 1)));
-    const brands = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]);
-    openSheet(head("Ara") + `<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Görünüm, marka veya parça ara</span><input id="qi" type="search" placeholder="Blazer, Zara, elbise…" autocomplete="off"></label>
-      <div class="chips">${["Blazer", "Elbise", "Ceket", ...brands].map((b) => `<button type="button" data-q="${esc(b)}">${esc(b)}</button>`).join("")}</div><div class="sh-b" id="qr">${gridHTML(LOOKS)}</div>`, "#qi");
+  /* ---------- sayfalar (Keşfet / Ara / Diziler / Dolabım) ---------- */
+  const lcHTML = (l) => { const t = total(l); return `<button class="lc" type="button" data-goto="${esc(l.id)}"><img src="${esc(IMG(l.scene))}" style="object-position:${esc(l.scenePosition || "50% 30%")}" alt="" loading="lazy"><span class="lb"><b>${esc(one(l.title))}</b><small>${(l.products || []).length} parça${t ? " · " + TL(t) : ""}</small></span></button>`; };
+  const gridHTML = (ls) => `<div class="lgrid">${ls.map(lcHTML).join("")}</div>`;
+  const empty = (h, p, btn) => `<div class="pempty"><b>${h}</b><p>${p}</p>${btn || ""}</div>`;
+  const ph = (h, s) => `<h1 class="pg-h">${h}</h1>${s ? `<p class="pg-s">${s}</p>` : ""}`;
+  const brands = () => { const c = {}; LOOKS.forEach((l) => (l.products || []).forEach((p) => (c[p.brand] = (c[p.brand] || 0) + 1))); return Object.entries(c).sort((a, b) => b[1] - a[1]); };
+  const match = (q) => { q = q.trim().toLocaleLowerCase("tr"); return !q ? LOOKS : LOOKS.filter((l) => [l.title, l.description, l.series, ...(l.products || []).flatMap((p) => [p.brand, p.name])].join(" ").toLocaleLowerCase("tr").includes(q)); };
+
+  function kesfetHTML() {
+    const ep = LOOKS[0] ? LOOKS[0].episode : 0, last = LOOKS.filter((l) => l.episode === ep), h = last[0], ht = total(h);
+    return `<div class="in">${ph("Keşfet", "Dizilerde görülen kıyafetler, satış linkleriyle")}
+      <button class="hero" type="button" data-goto="${esc(h.id)}"><img src="${esc(IMG(h.scene))}" style="object-position:${esc(h.scenePosition || "50% 30%")}" alt="">
+        <span class="hg"></span><span class="hc"><span class="k">Yeni · ${ep}. bölüm</span><b>${esc(one(h.title))}</b>
+        <span class="hp">${(h.products || []).slice(0, 4).map((p) => `<img src="${esc(IMG(p.image))}" alt="">`).join("")}<em>${(h.products || []).length} parça${ht ? " · " + TL(ht) : ""}</em></span></span></button>
+      <div class="sec"><div class="sec-h"><h2>Son bölümden</h2><button type="button" data-view="dizi" data-arg="${esc(slug(h.series))}">Tümü</button></div><div class="hrow">${last.map(lcHTML).join("")}</div></div>
+      <div class="sec"><div class="sec-h"><h2>Markalar</h2></div><div class="gchips">${brands().slice(0, 10).map(([b, n]) => `<button class="gchip" type="button" data-q="${esc(b)}">${esc(b)} <small>${n}</small></button>`).join("")}</div></div>
+      <div class="sec"><div class="sec-h"><h2>Diziler</h2><button type="button" data-view="diziler">Tümü</button></div>${serListHTML(3)}</div></div>`;
   }
-  function runQ(v) {
-    const q = v.trim().toLocaleLowerCase("tr"), r = !q ? LOOKS : LOOKS.filter((l) => [l.title, l.description, l.series, ...(l.products || []).flatMap((p) => [p.brand, p.name])].join(" ").toLocaleLowerCase("tr").includes(q));
-    $("#qr").innerHTML = r.length ? gridHTML(r) : `<p class="empty"><b>“${esc(v)}” için sonuç yok</b>Başka bir marka ya da parça adı dene.</p>`;
+  function araHTML() {
+    return `<div class="in">${ph("Ara")}<label class="sbox"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Görünüm, marka veya parça ara</span><input id="qi" type="search" placeholder="Blazer, Zara, elbise…" autocomplete="off" value="${esc(qv)}"></label>
+      <div class="gchips">${["Blazer", "Elbise", "Ceket", ...brands().slice(0, 5).map((x) => x[0])].map((b) => `<button class="gchip${qv === b ? " on" : ""}" type="button" data-q="${esc(b)}">${esc(b)}</button>`).join("")}</div>
+      <p class="pg-s rc" id="rc"></p><div id="qr"></div></div>`;
   }
-  function dolapSheet() {
+  function runQ() {
+    const r = match(qv); $("#rc").textContent = qv ? `${r.length} görünüm` : "Tüm görünümler";
+    $("#qr").innerHTML = r.length ? gridHTML(r) : empty(`“${esc(qv)}” için sonuç yok`, "Başka bir marka ya da parça adı dene.");
+    $$(".gchip", page).forEach((c) => c.classList.toggle("on", c.dataset.q === qv));
+  }
+  function serListHTML(n) {
+    return `<div class="slist">${SERIES.slice(0, n).map((s) => s.looks.length
+      ? `<button class="ser" type="button" data-view="dizi" data-arg="${esc(s.slug)}"><img src="${esc(IMG(s.looks[0].scene))}" style="object-position:${esc(s.looks[0].scenePosition || "50% 30%")}" alt=""><span><b>${esc(s.name)}</b><small>${s.looks.length} görünüm · son bölüm ${s.looks[0].episode}</small></span><i aria-hidden="true">›</i></button>`
+      : `<div class="ser soon"><span class="ph" aria-hidden="true">${esc(s.name.charAt(0))}</span><span><b>${esc(s.name)}</b><small>Yakında</small></span></div>`).join("")}</div>`;
+  }
+  function dizilerHTML() { const a = SERIES.filter((s) => s.looks.length).length; return `<div class="in">${ph("Diziler", `${SERIES.length} dizi · ${a} tanesinde görünüm var`)}${serListHTML(99)}</div>`; }
+  function diziHTML() {
+    const [sl, epS] = String(vArg || "").split("~"), s = SERIES.find((x) => x.slug === sl);
+    if (!s || !s.looks.length) return `<div class="in">${empty("Bu dizi henüz yok", "Görünümler eklenince burada olacak.", `<button class="wbtn" type="button" data-view="diziler">Dizilere dön</button>`)}</div>`;
+    const eps = [...new Set(s.looks.map((l) => l.episode))].sort((a, b) => b - a), ep = eps.includes(+epS) ? +epS : null, ls = ep ? s.looks.filter((l) => l.episode === ep) : s.looks;
+    return `<div class="in"><button class="back" type="button" data-view="diziler">‹ Diziler</button>${ph(esc(s.name), `${s.looks.length} görünüm · ${eps.length} bölüm`)}
+      <div class="gchips eps"><button class="gchip${ep ? "" : " on"}" type="button" data-view="dizi" data-arg="${esc(s.slug)}">Tümü</button>${eps.map((e) => `<button class="gchip${ep === e ? " on" : ""}" type="button" data-view="dizi" data-arg="${esc(s.slug)}~${e}">${e}. bölüm</button>`).join("")}</div>
+      ${gridHTML(ls)}</div>`;
+  }
+  function dolapHTML() {
     const ls = saved.slice().reverse().map(byId).filter(Boolean);
-    openSheet(head("Dolabım", `${ls.length} görünüm · sadece bu cihazda`) + `<div class="sh-b">${ls.length ? gridHTML(ls) : `<p class="empty"><b>Dolabın boş</b>Beğendiğin görünümde “Görünümü kaydet”e dokun; hepsi burada toplanır.</p>`}</div>`);
+    return `<div class="in">${ph("Dolabım", ls.length ? `${ls.length} görünüm · sadece bu cihazda` : "")}${ls.length ? gridHTML(ls) : empty("Dolabın boş", "Beğendiğin görünümde “Görünümü kaydet”e dokun; hepsi burada toplanır.", `<button class="wbtn" type="button" data-view="akis">Akışa git</button>`)}</div>`;
+  }
+  function renderPage() {
+    const y = page.scrollTop;
+    page.innerHTML = view === "kesfet" ? kesfetHTML() : view === "ara" ? araHTML() : view === "diziler" ? dizilerHTML() : view === "dizi" ? diziHTML() : dolapHTML();
+    if (view === "ara") runQ();
+    if (view === "dolap") page.scrollTop = y;
+  }
+  function show(v, arg, push = true) {
+    view = v; vArg = arg ?? null; closeSheet(true);
+    const navV = v === "dizi" ? "diziler" : v;
+    $$(".nav [data-view]").forEach((b) => { const on = b.dataset.view === navV; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
+    stage.classList.toggle("pg", v !== "akis"); page.classList.toggle("on", v !== "akis");
+    if (v !== "akis") { renderPage(); page.scrollTop = 0; }
+    const h = v === "akis" ? (cur ? "#g=" + encodeURIComponent(cur) : "#") : "#" + v + (vArg ? "/" + encodeURIComponent(vArg) : "");
+    if (push) history.pushState(null, "", h); else history.replaceState(null, "", h);
+  }
+  function fromHash() {
+    const h = decodeURIComponent(location.hash.slice(1)), [v, a] = h.split("/");
+    if (["kesfet", "ara", "diziler", "dizi", "dolap"].includes(v)) return show(v, a, false);
+    const g = h.match(/g=([^/&]+)/); show("akis", null, false); if (g && byId(g[1])) go(g[1], false);
   }
 
   /* ---------- olaylar ---------- */
@@ -310,24 +438,27 @@ img{display:block}
     if (t.dataset.close !== undefined) return closeSheet();
     if (t.dataset.save) return toggleSave(t.dataset.save);
     if (t.dataset.prod) return prodSheet(t.dataset.prod, +t.dataset.i);
-    if (t.dataset.open === "ara") return searchSheet();
-    if (t.dataset.open === "dolap") return dolapSheet();
-    if (t.dataset.q) { const qi = $("#qi"); qi.value = t.dataset.q; return runQ(qi.value); }
-    if (t.dataset.goto) { closeSheet(); return go(t.dataset.goto, false); }
+    if (t.dataset.view) { e.preventDefault(); if (t.dataset.view === "akis" && view === "akis") return feed.scrollTo({ top: 0, behavior: "smooth" }); return show(t.dataset.view, t.dataset.arg); }
+    if (t.dataset.q) { qv = qv === t.dataset.q && view === "ara" ? "" : t.dataset.q; if (view !== "ara") return show("ara"); const qi = $("#qi"); qi.value = qv; return runQ(); }
+    if (t.dataset.goto) { show("akis"); return go(t.dataset.goto, false); }
     if (t.dataset.step) return step(+t.dataset.step);
     if (t.dataset.top !== undefined) { closeSheet(); return feed.scrollTo({ top: 0, behavior: "smooth" }); }
   });
-  document.addEventListener("input", (e) => { if (e.target.id === "qi") runQ(e.target.value); });
+  document.addEventListener("input", (e) => { if (e.target.id === "qi") { qv = e.target.value; runQ(); } });
+  addEventListener("popstate", fromHash);
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && sheet.classList.contains("on")) return closeSheet();
-    if (sheet.classList.contains("on") || e.target.matches("input")) return;
+    if (sheet.classList.contains("on") || e.target.matches("input") || view !== "akis") return;
     if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); step(1); }
     if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); step(-1); }
   });
 
   syncSave();
+  const pgHash = /^#(kesfet|ara|diziler|dizi|dolap)\b/.test(location.hash) ? location.hash : null;
+  if (pgHash) view = "boot";
   const m = location.hash.match(/g=([^/&]+)/), start = m && byId(decodeURIComponent(m[1])) ? decodeURIComponent(m[1]) : LOOKS[0] && LOOKS[0].id;
   if (start) { go(start, false); setCur(start); }
+  if (pgHash) fromHash();
 })();
 </script>
 </body>
