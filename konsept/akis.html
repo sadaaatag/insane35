@@ -244,6 +244,22 @@ img{display:block}
   .slist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
   .stage.pg .nav{left:50%}
 }
+.nav .lbl{display:none}
+/* web: menü üst barda, logonun yanında, her sayfada aynı yerde */
+@media (min-width:1025px){
+  .nav,.stage.pg .nav{top:18px;bottom:auto;left:150px;right:auto;transform:none;width:auto;height:48px;padding:4px;gap:2px;background:rgba(18,18,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--edge);border-radius:4px;color:#fff;box-shadow:none}
+  .nav a,.nav button{flex:none;height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:2px;font-size:14px;font-weight:500}
+  .nav svg{width:18px;height:18px}
+  .nav .home{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+  .nav .on{background:#fff;color:var(--ink);box-shadow:none}
+  .nav button:not(.on):hover{background:rgba(255,255,255,.12)}
+  .nav .dot{position:static;margin-left:2px;background:#fff;color:var(--ink)}
+  .nav .on .dot{background:var(--ink);color:#fff}
+  .top{height:84px;align-items:center;padding-top:0}
+  .page{padding-top:100px}
+  .stage.pg .top{padding-bottom:0}
+}
+@media (min-width:1280px){.nav .lbl{display:inline}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -258,10 +274,10 @@ img{display:block}
   <section class="page" id="page" aria-live="polite"></section>
   <nav class="nav" aria-label="Menü">
     <button class="home" type="button" data-view="kesfet">Keşfet</button>
-    <button class="on" type="button" data-view="akis" aria-label="Akış" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M4 8v9M20 8v9"/><path d="m10.5 10 4 2.5-4 2.5z" fill="currentColor"/></svg></button>
-    <button type="button" data-view="ara" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6M3 12h4M3 17h6"/><circle cx="15" cy="12" r="5"/><path d="m19 16 3 3"/></svg></button>
-    <button type="button" data-view="diziler" aria-label="Diziler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4M8 21h8"/></svg></button>
-    <button type="button" data-view="dolap" aria-label="Dolabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="dot" id="dot" hidden></span></button>
+    <button class="on" type="button" data-view="akis" aria-label="Akış" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M4 8v9M20 8v9"/><path d="m10.5 10 4 2.5-4 2.5z" fill="currentColor"/></svg><span class="lbl">Akış</span></button>
+    <button type="button" data-view="ara" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6M3 12h4M3 17h6"/><circle cx="15" cy="12" r="5"/><path d="m19 16 3 3"/></svg><span class="lbl">Ara</span></button>
+    <button type="button" data-view="diziler" aria-label="Diziler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4M8 21h8"/></svg><span class="lbl">Diziler</span></button>
+    <button type="button" data-view="dolap" aria-label="Dolabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Dolabım</span><span class="dot" id="dot" hidden></span></button>
   </nav>
 </div>
 <div class="arrows" aria-hidden="false"><button type="button" data-step="-1" aria-label="Önceki görünüm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-step="1" aria-label="Sonraki görünüm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button></div>
