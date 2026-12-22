@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kullanıcı akışı · insane 3.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mut:#555;--line:#d9dce3;--soft:#f3f3f5;--blue:#1f64e0;--bg:#eef1f6;--g:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:1500px;margin:0 auto;padding:var(--g);display:flex;flex-direction:column;gap:var(--g)}
+.tile{background:#fff;border-radius:24px;padding:24px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 20px;border-radius:20px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;display:inline-flex;align-items:center;gap:5px}
+.logo span{background:var(--ink);color:#fff;border-radius:8px;padding:1px 7px;font-size:15px}
+.lg{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mut);align-items:center}
+.lg i{display:inline-block;width:26px;height:0;border-top:2.5px solid #9aa0ad;vertical-align:middle;margin-right:6px}
+.lg i.b{border-color:var(--blue)}.lg i.d{border-top-style:dashed}
+.head h1{font-size:32px;font-weight:800}
+.head p{color:var(--mut);margin-top:6px;max-width:760px}
+
+/* diyagram */
+.canvasWrap{overflow-x:auto;padding:0}
+.canvas{position:relative;min-width:1380px;padding:24px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:64px;position:relative;z-index:1}
+.col{display:flex;flex-direction:column;gap:26px}
+.ch{margin-bottom:22px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:flex;align-items:center;gap:8px;height:28px}
+.ch b{background:var(--ink);color:#fff;border-radius:99px;width:22px;height:22px;display:inline-grid;place-items:center;font-size:11px}
+.node{position:relative;background:var(--soft);border-radius:18px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+.node.ext{background:#fff;border:2px dashed var(--line)}
+.node.key{background:#fff;border-color:var(--blue)}
+.node.goal{background:var(--ink);color:#fff}
+.node.goal .r,.node.goal p{color:#c9c9cf}
+.node h3{font-size:15px;font-weight:700}
+.node .r{font:12px/1.3 ui-monospace,Menlo,monospace;color:var(--blue);word-break:break-all}
+.node p{font-size:13px;color:var(--mut)}
+.node .open{align-self:flex-start;margin-top:4px;font-size:12px;font-weight:700;background:#fff;border-radius:99px;padding:5px 11px;border:1px solid var(--line)}
+.node.key .open,.node.ext .open{background:var(--soft)}
+.node .open:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.node .tag{position:absolute;top:-10px;right:12px;background:var(--blue);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px}
+svg.wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+svg.wires path{fill:none;stroke:#9aa0ad;stroke-width:2}
+svg.wires path.b{stroke:var(--blue);stroke-width:3}
+svg.wires path.d{stroke-dasharray:6 6}
+svg.wires text{font:600 11px Inter,sans-serif;fill:#555;paint-order:stroke;stroke:#fff;stroke-width:4px}
+
+/* alt bölümler */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:var(--g)}
+.h2{font-size:22px;font-weight:800;margin-bottom:14px}
+.k{font-size:12px;font-weight:600;color:var(--mut)}
+ol.happy{display:flex;flex-direction:column;gap:10px;counter-reset:s}
+ol.happy li{list-style:none;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;background:var(--soft);border-radius:16px;padding:12px 14px}
+ol.happy li::before{counter-increment:s;content:"0" counter(s);font:italic 400 26px/1 Fraunces,Georgia,serif;color:var(--blue)}
+ol.happy b{display:block}
+ol.happy span{color:var(--mut);font-size:13px}
+.states{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st{background:var(--soft);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.st b{font-size:14px}
+.st span{font-size:13px;color:var(--mut)}
+.st a{align-self:flex-start;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-top:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.states{grid-template-columns:1fr}.head h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="tile top">
+    <span class="logo">insane<span>3.5</span></span>
+    <div class="lg"><span><i class="b"></i>Ana akış (Google → satın alma)</span><span><i></i>Alternatif yol</span><span><i class="d"></i>Geri dönüş / tekrar giriş</span></div>
+  </header>
+
+  <section class="tile head">
+    <p class="k">Kullanıcı akışı · prototip v1 · 20 Aralık 2026</p>
+    <h1>Dizide gördüğü kıyafetten <span class="serif">mağazaya</span></h1>
+    <p>Kullanıcı siteye nereden gelir, neyi keşfeder, görünümü nasıl açar ve satış sayfasına nasıl ulaşır. Her kutudaki <b>Aç</b> düğmesi o ekranı prototipte açar.</p>
+  </section>
+
+  <section class="tile canvasWrap" aria-label="Akış diyagramı">
+    <div class="canvas" id="canvas">
+      <svg class="wires" id="wires" aria-hidden="true"></svg>
+      <div class="cols">
+        <div class="col">
+          <p class="ch"><b>1</b>Giriş</p>
+          <div class="node ext key" id="n-google"><span class="tag">Ana giriş</span><h3>Google araması</h3><p>“başkalarının hayatı kırmızı blazer”, “dizideki elbise markası”</p></div>
+          <div class="node ext" id="n-share"><h3>Paylaşılan link</h3><p>WhatsApp, Instagram vb. ile gelen görünüm linki</p></div>
+          <div class="node ext" id="n-direct"><h3>Doğrudan / yer imi</h3><p>Siteyi bilen, tekrar gelen kullanıcı</p></div>
+        </div>
+
+        <div class="col">
+          <p class="ch"><b>2</b>Karşılama</p>
+          <div class="node key" id="n-landing"><h3>Landing</h3><span class="r">landing.html</span><p>Hero + arama, öne çıkan görünüm, son bölüm şeridi, diziler, markalar</p><a class="open" href="landing.html" target="_blank">Aç ↗</a></div>
+        </div>
+
+        <div class="col">
+          <p class="ch"><b>3</b>Keşif</p>
+          <div class="node" id="n-feed"><h3>Keşfet akışı</h3><span class="r">ideal.html</span><p>Dikey akış / ızgara · tür filtresi (Dizi, Film, Event, Influencer)</p><a class="open" href="ideal.html" target="_blank">Aç ↗</a></div>
+          <div class="node" id="n-search"><h3>Arama sonuçları</h3><span class="r">ideal.html?q=Zara</span><p>Görünüm, marka veya parça adıyla</p><a class="open" href="ideal.html?q=Zara" target="_blank">Aç ↗</a></div>
+          <div class="node" id="n-series"><h3>Diziler</h3><span class="r">#dizi</span><p>Yayındaki diziler; görünümü olmayan “Yakında”</p><a class="open" href="ideal.html#dizi" target="_blank">Aç ↗</a></div>
+          <div class="node" id="n-show"><h3>Dizi sayfası</h3><span class="r">#dizi/bh/b=10</span><p>Bölüm filtresi, o bölümün görünümleri</p><a class="open" href="ideal.html#dizi/bh/b=10" target="_blank">Aç ↗</a></div>
+        </div>
+
+        <div class="col">
+          <p class="ch"><b>4</b>Görünüm</p>
+          <div class="node key" id="n-look"><h3>Görünüm + parça paneli</h3><span class="r">#g=E10-1</span><p>Sahne kırpılmadan; sağda parçalar, fiyat, toplam. Mobilde alt sayfa.</p><a class="open" href="ideal.html#g=E10-1" target="_blank">Aç ↗</a></div>
+          <div class="node" id="n-save"><h3>Kaydet → Dolabım</h3><span class="r">#dolap</span><p>Kalp ile kaydedilir, sadece bu cihazda kalır</p><a class="open" href="ideal.html#dolap" target="_blank">Aç ↗</a></div>
+          <div class="node" id="n-shareout"><h3>Paylaş</h3><p>Görünüm linki kopyalanır / paylaşım menüsü</p></div>
+        </div>
+
+        <div class="col">
+          <p class="ch"><b>5</b>Hedef</p>
+          <div class="node goal" id="n-shop"><h3>Mağazaya git</h3><p>Markanın satış sayfası (dış site). Ek mağazalar: “Nereden alabilirsin”.</p></div>
+          <div class="node" id="n-similar"><h3>Stokta yok → Benzeri</h3><p>Ürün satılmıyorsa stokta olan benzer parça önerilir</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid2">
+    <section class="tile">
+      <p class="k">Ana akış</p><h2 class="h2">Google'dan satın almaya 5 adım</h2>
+      <ol class="happy">
+        <li><div><b>Google'da arar</b><span>Dizide gördüğü kıyafeti tarif eder.</span></div></li>
+        <li><div><b>Landing'e iner</b><span>Öne çıkan görünüm veya son bölüm şeridinden aradığını tanır.</span></div></li>
+        <li><div><b>Görünümü açar</b><span>Sahne tam görünür; parçalar marka ve fiyatla listelenir.</span></div></li>
+        <li><div><b>Parçayı seçer</b><span>Stokta yoksa benzeri gösterilir; birden çok mağaza varsa seçer.</span></div></li>
+        <li><div><b>Mağazaya gider</b><span>Satış sayfası yeni sekmede açılır. Görünüm sitede açık kalır.</span></div></li>
+      </ol>
+    </section>
+    <section class="tile">
+      <p class="k">Boş ve hata durumları</p><h2 class="h2">Akış nerede durabilir?</h2>
+      <div class="states">
+        <div class="st"><b>Arama sonucu yok</b><span>“Aramayı temizle” ile akışa dönüş</span><a href="ideal.html?q=xyzabc" target="_blank">Aç ↗</a></div>
+        <div class="st"><b>Dolabın boş</b><span>Kalp ile kaydetmeyi anlatır → akışa dön</span><a href="ideal.html#dolap" target="_blank">Aç ↗</a></div>
+        <div class="st"><b>Dizi “Yakında”</b><span>Görünümü olmayan dizi → Diziler'e dön</span><a href="ideal.html#dizi/yaprak-dokumu" target="_blank">Aç ↗</a></div>
+        <div class="st"><b>Görünüm bulunamadı</b><span>Eski/yanlış paylaşım linki → akışa dön</span><a href="ideal.html#g=YOK-1" target="_blank">Aç ↗</a></div>
+        <div class="st"><b>Sayfa bulunamadı (404)</b><span>Bilinmeyen adres → ana sayfa</span><a href="ideal.html#bilinmeyen" target="_blank">Aç ↗</a></div>
+        <div class="st"><b>Akışın sonu</b><span>“Hepsi bu kadar” + sonraki bölüm tarihi → başa dön</span></div>
+        <div class="st"><b>Moodboard</b><span>Şimdilik “Yakında”, eski moodboard'a link</span><a href="ideal.html#mood" target="_blank">Aç ↗</a></div>
+        <div class="st"><b>Resim yüklenemedi</b><span>Kartta açıklayıcı metin gösterilir</span></div>
+      </div>
+      <p class="note" style="margin-top:14px">Kullanıcı sitede veri ekleyemez; görünüm, parça ve dizi bilgileri sadece admin'den girilir.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const cv = document.getElementById("canvas"), svg = document.getElementById("wires");
+  // köşeleri yuvarlatılmış dik çizgi
+  const orth = (P, r = 10) => {
+    let d = `M${P[0][0]},${P[0][1]}`;
+    for (let i = 1; i < P.length - 1; i++) {
+      const [x0, y0] = P[i - 1], [x1, y1] = P[i], [x2, y2] = P[i + 1];
+      const r1 = Math.min(r, Math.hypot(x1 - x0, y1 - y0) / 2, Math.hypot(x2 - x1, y2 - y1) / 2);
+      const ax = x1 - Math.sign(x1 - x0) * r1, ay = y1 - Math.sign(y1 - y0) * r1, bx = x1 + Math.sign(x2 - x1) * r1, by = y1 + Math.sign(y2 - y1) * r1;
+      d += ` L${ax},${ay} Q${x1},${y1} ${bx},${by}`;
+    }
+    const L = P[P.length - 1]; return d + ` L${L[0]},${L[1]}`;
+  };
+  function draw() {
+    const c = cv.getBoundingClientRect();
+    const R = (id) => { const r = document.getElementById("n-" + id).getBoundingClientRect(); return { l: r.left - c.left, r: r.right - c.left, t: r.top - c.top, b: r.bottom - c.top, cx: (r.left + r.right) / 2 - c.left, cy: (r.top + r.bottom) / 2 - c.top }; };
+    const N = {}; ["google","share","direct","landing","feed","search","series","show","look","save","shareout","shop","similar"].forEach((k) => (N[k] = R(k)));
+    const g = (a, b) => (a.r + b.l) / 2;               // iki sütun arası boşluk
+    const G1 = g(N.google, N.landing), G2 = g(N.landing, N.feed), G3 = g(N.feed, N.look), G4 = g(N.look, N.shop);
+    const top = N.landing.t - 16, bot = Math.max(...Object.values(N).map((n) => n.b)) + 26, bot2 = bot + 18, A = 7;
+    const W = []; // [noktalar, sınıf, etiket, etiketX, etiketY]
+    const into = (n, y) => [n.l - A, y ?? n.cy];
+    // giriş
+    W.push([[[N.google.r, N.google.cy], [G1, N.google.cy], [G1, N.landing.cy], into(N.landing)], "b"]);
+    W.push([[[N.direct.r, N.direct.cy], [G2, N.direct.cy], [G2, N.feed.cy], into(N.feed)], ""]);
+    W.push([[[N.share.r, N.share.cy], [G1 - 10, N.share.cy], [G1 - 10, bot], [G3, bot], [G3, N.look.cy + 14], into(N.look, N.look.cy + 14)], "", "paylaşılan link doğrudan görünümü açar", (G1 + G3) / 2, bot - 6]);
+    // landing → keşif / görünüm
+    ["feed", "search", "show"].forEach((k) => W.push([[[N.landing.r, N.landing.cy], [G2, N.landing.cy], [G2, N[k].cy], into(N[k])], ""]));
+    W.push([[[N.landing.cx + 40, N.landing.t], [N.landing.cx + 40, top], [N.look.cx, top], [N.look.cx, N.look.t - A]], "b", "öne çıkan görünüm / son bölüm şeridi", (N.landing.cx + N.look.cx) / 2 + 20, top - 6]);
+    // keşif → görünüm
+    ["feed", "search", "show"].forEach((k) => W.push([[[N[k].r, N[k].cy], [G3, N[k].cy], [G3, N.look.cy], into(N.look)], ""]));
+    W.push([[[N.series.cx, N.series.b], [N.series.cx, N.show.t - A]], ""]);
+    // görünüm → hedef
+    W.push([[[N.look.r, N.look.cy], [G4, N.look.cy], [G4, N.shop.cy], into(N.shop)], "b"]);
+    W.push([[[N.look.r, N.look.cy], [G4, N.look.cy], [G4, N.similar.cy], into(N.similar)], "", "stokta yok", G4, N.similar.cy - 12]);
+    W.push([[[N.similar.cx, N.similar.t], [N.similar.cx, N.shop.b + A]], ""]);
+    W.push([[[N.look.cx, N.look.b], [N.look.cx, N.save.t - A]], ""]);
+    W.push([[[N.look.l, N.look.b - 22], [N.look.l - 12, N.look.b - 22], [N.look.l - 12, N.shareout.cy], [N.shareout.l - A + 2, N.shareout.cy]], ""]);
+    // paylaşım → yeni kullanıcı (geri dönüş)
+    W.push([[[N.shareout.cx, N.shareout.b], [N.shareout.cx, bot2], [N.share.l - 14, bot2], [N.share.l - 14, N.share.cy], into(N.share)], "d", "paylaşılan link yeni kullanıcı getirir", (N.share.l + N.shareout.cx) / 2, bot2 + 16]);
+    W.sort((a, b) => (a[1] === "b") - (b[1] === "b"));
+    let out = "";
+    W.forEach(([P, k, lab, lx, ly]) => {
+      out += `<path class="${k}" d="${orth(P)}" marker-end="url(#ar${k === "b" ? "b" : ""})"/>`;
+      if (lab) out += `<text x="${lx}" y="${ly}" text-anchor="middle">${lab}</text>`;
+    });
+    svg.innerHTML = `<defs><marker id="ar" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0L10,5L0,10z" fill="#9aa0ad"/></marker><marker id="arb" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,0L10,5L0,10z" fill="#1f64e0"/></marker></defs>` + out;
+    cv.style.paddingBottom = (bot2 - Math.max(...Object.values(N).map((n) => n.b)) + 34) + "px";
+  }
+  addEventListener("resize", draw); document.fonts && document.fonts.ready.then(draw); draw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dizilerdeki Kıyafetler: Marka, Fiyat ve Satış Linkleri | insane 3.5</title>
+<meta name="description" content="Dizide gördüğün kıyafeti bul. Başkalarının Hayatı ve diğer dizilerdeki görünümler; her parçanın markası, fiyatı ve satın alma linki tek yerde.">
+<link rel="canonical" href="https://sadaaatag.github.io/insane35/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="insane 3.5">
+<meta property="og:title" content="Dizide gördüğün kıyafeti bul">
+<meta property="og:description" content="Sahneyi seç, parçaları gör, mağazaya git. Marka, fiyat ve satış linkleri tek yerde.">
+<meta property="og:image" content="../site/assets/scene-e10-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"insane 3.5","url":"https://sadaaatag.github.io/insane35/",
+ "potentialAction":{"@type":"SearchAction","target":"https://sadaaatag.github.io/insane35/?q={q}","query-input":"required name=q"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--mut:#555;--line:#e6e6ea;--soft:#f3f3f5;--blue:#1f64e0;--bg:#eef1f6;--r:24px;--g:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.45 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit;color:inherit;border:0;background:none}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.12}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;box-shadow:0 0 0 6px rgba(255,255,255,.9)}
+.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:400}
+.skip{position:fixed;left:12px;top:-80px;z-index:20;background:var(--ink);color:#fff;padding:12px 16px;border-radius:12px;font-weight:600}
+.skip:focus{top:12px}
+
+.wrap{max-width:1440px;margin:0 auto;padding:var(--g);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--g)}
+.wrap>*,#main>*{min-width:0}
+.tile{background:#fff;border-radius:var(--r);padding:24px}
+a.tile:hover,.lk:hover .im,.chip:hover,.btn:hover,.nav a:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.s12{grid-column:span 12}.s7{grid-column:span 7}.s5{grid-column:span 5}.s4{grid-column:span 4}.s6{grid-column:span 6}
+.k{font-size:13px;font-weight:600;color:var(--mut)}
+.h2{font-size:24px;font-weight:800}
+
+/* başlık */
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px;padding:0 8px 0 18px;border-radius:20px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;display:inline-flex;align-items:center;gap:5px;min-height:44px;white-space:nowrap}
+.logo span{background:var(--ink);color:#fff;border-radius:8px;padding:1px 7px;font-size:15px}
+.nav{display:flex;align-items:center;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;font-weight:600;font-size:14px}
+.nav a.cta{background:var(--ink);color:#fff}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;white-space:nowrap}
+.btn.dark{background:var(--ink)}
+.btn.light{background:#fff;color:var(--ink)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:40px;min-height:560px}
+.hero h1{font-size:clamp(36px,4.6vw,64px);font-weight:800;letter-spacing:-.035em;line-height:1.02;margin-top:14px}
+.hero h1 .serif{font-weight:400;letter-spacing:-.01em}
+.hero .lead{font-size:18px;color:var(--mut);max-width:520px;margin-top:16px}
+.search{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:99px;padding:6px 6px 6px 20px;max-width:560px}
+.search svg{flex:none}
+.search input{flex:1;min-width:0;height:44px;font-size:16px}
+.search input::placeholder{color:#6b6b72}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:600}
+.chip b{font-weight:500;color:var(--mut);font-size:12px}
+
+/* öne çıkan görünüm: resim kırpılmaz, yanlar bulanık kopya */
+.feat{position:relative;padding:0;overflow:hidden;min-height:560px;background:#222;color:#fff;display:block}
+.feat .bgb{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(36px) brightness(.8)}
+.feat .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.feat .gr{position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.6) 40%,rgba(0,0,0,.88))}
+.feat .in{position:absolute;left:20px;right:20px;bottom:20px}
+.pill{display:inline-block;font-size:13px;font-weight:600;background:rgba(0,0,0,.6);border-radius:99px;padding:3px 10px}
+.feat h2{font-size:24px;font-weight:700;margin:6px 0 12px;white-space:pre-line;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.sticks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.st{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--ink);border-radius:99px;padding:4px 14px 4px 4px;font-size:13px;font-weight:600}
+.st img{width:36px;height:36px;border-radius:99px;object-fit:contain;background:#fff}
+.badge{position:absolute;top:16px;left:16px;background:#fff;color:var(--ink);font-size:13px;font-weight:700;border-radius:99px;padding:6px 12px}
+
+/* nasıl çalışır */
+.step{display:flex;flex-direction:column;gap:10px;min-height:200px}
+.step .n{font-size:44px;line-height:1;color:var(--blue)}
+.step h3{font-size:20px;font-weight:700;margin-top:auto}
+.step p{color:var(--mut)}
+
+/* görünüm şeridi */
+.rowhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.rowhead a{white-space:nowrap;font-weight:600;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 4 * var(--g)) / 5);gap:var(--g);overflow-x:auto;scroll-snap-type:x proximity;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
+.rh-r{display:flex;align-items:center;gap:8px}
+.arr{width:44px;height:44px;border-radius:99px;background:var(--soft);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.arr:hover:not(:disabled){outline:2px solid var(--ink);outline-offset:-2px}
+.arr:disabled{opacity:.35;cursor:default}
+@media (max-width:1024px){.strip{grid-auto-columns:calc((100% - 2 * var(--g)) / 3)}}
+.lk{scroll-snap-align:start;display:flex;flex-direction:column;gap:8px;min-width:0}
+.lk .im{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:#333}
+.lk .im .bgb{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(20px) brightness(.85)}
+.lk .im .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.lk .pr{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:99px;padding:3px 10px;font-size:13px;font-weight:700}
+.lk:hover .pr{background:var(--ink);color:#fff}
+.lk .t{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk .m{font-size:13px;color:var(--mut);margin-top:-6px}
+
+/* diziler + markalar */
+.slist{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 16px;border-radius:16px;background:var(--soft);font-weight:600}
+a.srow:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.srow small{font-weight:500;color:var(--mut);font-size:13px;white-space:nowrap}
+.srow.soon{color:var(--mut)}
+.brands{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.brands .chip{min-height:44px;padding:0 16px;font-size:15px}
+
+/* kapanış */
+.end{background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:40px}
+.end h2{font-size:clamp(24px,3vw,36px);font-weight:800;max-width:720px}
+.end p{color:#c9c9cf;margin-top:8px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:8px 8px 20px;color:var(--mut);font-size:13px}
+
+@media (max-width:1024px){
+  .s7,.s5,.s6{grid-column:span 12}
+  .s4{grid-column:span 4}
+  .hero{min-height:0;padding:32px}
+  .feat{min-height:520px}
+}
+@media (max-width:640px){
+  :root{--g:8px;--r:20px}
+  .s4{grid-column:span 12}
+  .tile{padding:20px}
+  .hero{padding:24px 20px}
+  .hero .lead{font-size:16px}
+  .nav a:not(.cta){display:none}
+  .step{min-height:0}
+  .feat{min-height:480px}
+  .strip{grid-auto-columns:62%;scroll-snap-type:x mandatory}.arr{display:none}
+  .end{flex-direction:column;align-items:flex-start;padding:28px 20px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">İçeriğe geç</a>
+<div class="wrap">
+  <header class="tile top s12">
+    <a class="logo" href="landing.html" aria-label="insane 3.5 ana sayfa">insane<span>3.5</span></a>
+    <nav class="nav" aria-label="Menü">
+      <a href="ideal.html#dizi">Diziler</a>
+      <a href="ideal.html#mood">Moodboard</a>
+      <a class="cta" href="ideal.html">Keşfet</a>
+    </nav>
+  </header>
+
+  <main id="main" class="s12" style="display:contents">
+    <section class="tile hero s7" aria-labelledby="h1">
+      <div>
+        <p class="k">Dizilerdeki kıyafetler, satış linkleriyle</p>
+        <h1 id="h1">Dizide gördüğün kıyafeti <span class="serif">bul,</span> aynısını al.</h1>
+        <p class="lead">Sahneyi seç, parçaları gör, mağazaya git. Her parçanın markası, fiyatı ve satın alma linki tek yerde.</p>
+      </div>
+      <div>
+        <form class="search" action="ideal.html" method="get" role="search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <label class="sr" for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Görünüm, marka veya parça ara</label>
+          <input id="q" name="q" type="search" placeholder="Kırmızı blazer, Zara, elbise…" autocomplete="off">
+          <button class="btn" type="submit">Ara</button>
+        </form>
+        <div class="qs" id="qs" aria-label="Popüler aramalar"></div>
+      </div>
+    </section>
+
+    <a class="tile feat s5" id="feat" href="ideal.html" aria-label="Öne çıkan görünüm"></a>
+
+    <section class="tile step s4"><span class="n serif">01</span><h3>Sahneyi seç</h3><p>Diziyi ve bölümü seç ya da kaydırarak görünümlere göz at.</p></section>
+    <section class="tile step s4"><span class="n serif">02</span><h3>Parçaları gör</h3><p>Ceket, pantolon, çanta… Her parçanın markası ve güncel fiyatı.</p></section>
+    <section class="tile step s4"><span class="n serif">03</span><h3>Mağazaya git</h3><p>Tek tıkla satış sayfasına. Aynısı yoksa benzerini gösteriyoruz.</p></section>
+
+    <section class="tile s12" aria-labelledby="hLast">
+      <div class="rowhead"><div><p class="k" id="lastK">Son bölüm</p><h2 class="h2" id="hLast">Son bölümden görünümler</h2></div><div class="rh-r"><a href="ideal.html" id="lastAll">Tümünü gör</a><button class="arr" type="button" data-dir="-1" aria-label="Önceki görünümler" aria-controls="strip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button class="arr" type="button" data-dir="1" aria-label="Sonraki görünümler" aria-controls="strip"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div></div>
+      <div class="strip" id="strip"></div>
+    </section>
+
+    <section class="tile s6" aria-labelledby="hSer">
+      <p class="k">Diziler</p><h2 class="h2" id="hSer">Hangi diziyi izliyorsun?</h2>
+      <div class="slist" id="slist"></div>
+    </section>
+    <section class="tile s6" aria-labelledby="hBr">
+      <p class="k">Markalar</p><h2 class="h2" id="hBr">En çok görülen markalar</h2>
+      <div class="brands" id="brands"></div>
+    </section>
+
+    <section class="tile end s12">
+      <div><h2>Yeni bölümün kıyafetleri, yayından sonra burada.</h2><p>Her bölümden sonra yeni görünümler ekleniyor.</p></div>
+      <a class="btn light" href="ideal.html">Görünümleri keşfet</a>
+    </section>
+  </main>
+
+  <footer class="foot s12"><span>© 2026 insane 3.5</span><span>Fiyatlar mağaza sitelerinden alınır, değişebilir.</span></footer>
+</div>
+
+<script src="../site/data.js"></script>
+<script src="../site/db.js"></script>
+<script>
+(() => {
+  const L = (window.LOOKS || []).filter((l) => l && l.scene);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const IMG = (p) => (!p ? "" : /^(https?:|data:|blob:)/.test(p) ? p : "../site/" + p);
+  const TL = (n) => (n == null || isNaN(n) ? null : "₺" + Number(n).toLocaleString("tr-TR", { maximumFractionDigits: 2 }));
+  const one = (t) => String(t || "").replace(/\n/g, " ");
+  const total = (l) => (l.products || []).reduce((a, p) => a + (+p.price || 0), 0);
+  const href = (l) => "ideal.html#g=" + encodeURIComponent(l.id);
+  const $ = (s) => document.querySelector(s);
+  if (!L.length) return;
+
+  const lastEp = Math.max(...L.map((l) => +l.episode || 0));
+  const last = L.filter((l) => +l.episode === lastEp);
+  const f = last[0];
+
+  // öne çıkan görünüm
+  const fp = (f.products || []).slice(0, 2);
+  $("#feat").href = href(f);
+  $("#feat").setAttribute("aria-label", "Öne çıkan görünüm: " + one(f.title));
+  $("#feat").innerHTML = `<img class="bgb" src="${esc(IMG(f.scene))}" alt="" aria-hidden="true">
+    <img class="sc" src="${esc(IMG(f.scene))}" alt="${esc(one(f.title))}, ${lastEp}. bölüm" fetchpriority="high">
+    <span class="badge">Yeni bölüm</span><div class="gr"></div>
+    <div class="in"><span class="pill">${lastEp}. bölüm · ${esc(f.series)}</span><h2>${esc(f.title)}</h2>
+      <div class="sticks">${fp.map((p) => `<span class="st"><img src="${esc(IMG(p.image))}" alt="">${esc(p.brand)}${TL(p.price) ? " · " + TL(p.price) : ""}</span>`).join("")}</div>
+      <span class="btn">${(f.products || []).length} parça${total(f) ? " · " + TL(total(f)) : ""} · Görünümü aç</span></div>`;
+
+  // son bölüm şeridi
+  $("#lastK").textContent = `${lastEp}. bölüm · ${last.length} görünüm`;
+  $("#lastAll").href = "ideal.html#dizi/bh/b=" + lastEp;
+  $("#strip").innerHTML = last.slice(0, 8).map((l) => `<a class="lk" href="${href(l)}">
+    <span class="im"><img class="bgb" src="${esc(IMG(l.scene))}" alt="" aria-hidden="true" loading="lazy"><img class="sc" src="${esc(IMG(l.scene))}" alt="" loading="lazy">${total(l) ? `<span class="pr">${TL(total(l))}</span>` : ""}</span>
+    <span class="t">${esc(one(l.title))}</span><span class="m">${(l.products || []).length} parça · ${esc([...new Set((l.products || []).map((p) => p.brand))].slice(0, 2).join(", "))}</span></a>`).join("");
+
+  // şerit okları
+  const strip = $("#strip"), arrs = document.querySelectorAll(".arr");
+  const sync = () => { const m = strip.scrollWidth - strip.clientWidth - 2; arrs[0].disabled = strip.scrollLeft <= 2; arrs[1].disabled = strip.scrollLeft >= m; };
+  arrs.forEach((b) => b.addEventListener("click", () => strip.scrollBy({ left: +b.dataset.dir * strip.clientWidth * 0.9 })));
+  strip.addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); sync();
+
+  // diziler
+  const SER = window.SERIES_LIST || [{ name: "Başkalarının Hayatı", slug: "bh" }, { name: "Yaprak Dökümü" }, { name: "Deha 17" }, { name: "Uzak Şehir" }];
+  $("#slist").innerHTML = SER.slice(0, 5).map((s) => {
+    const n = L.filter((l) => l.series === s.name).length;
+    return n ? `<a class="srow" href="ideal.html#dizi/${esc(s.slug || "bh")}">${esc(s.name)}<small>${n} görünüm · ${lastEp}. bölüm ›</small></a>`
+             : `<div class="srow soon">${esc(s.name)}<small>Yakında</small></div>`;
+  }).join("");
+
+  // markalar
+  const cnt = {};
+  L.forEach((l) => (l.products || []).forEach((p) => p.brand && (cnt[p.brand] = (cnt[p.brand] || 0) + 1)));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  const q = (b) => "ideal.html?q=" + encodeURIComponent(b);
+  $("#brands").innerHTML = top.slice(0, 12).map(([b, n]) => `<a class="chip" href="${q(b)}">${esc(b)}<b>${n}</b></a>`).join("");
+  $("#qs").innerHTML = ["Blazer", "Elbise", ...top.slice(0, 2).map((x) => x[0])].map((b) => `<a class="chip" href="${q(b)}">${esc(b)}</a>`).join("");
+})();
+</script>
+</body>
+</html>

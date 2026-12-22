@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000">
+<title>insane 3.5 · Akış</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--glass:rgba(20,20,22,.42);--glass2:rgba(255,255,255,.16);--edge:rgba(255,255,255,.28);--nav:rgba(236,236,238,.86)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+body{font:15px/1.4 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;background:none;border:0}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:focus{outline:none}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* masaüstü: ortada telefon oranında sütun, yanlar aktif sahnenin bulanık kopyası */
+.amb{position:fixed;inset:-60px;background-size:cover;background-position:center;filter:blur(50px) brightness(.45);transition:background-image .4s}
+.stage{position:relative;height:100dvh;width:100%;margin:0 auto}
+@media (min-width:700px){.stage{width:min(100vw,calc(100dvh * 0.56));box-shadow:0 0 80px rgba(0,0,0,.6)}}
+
+.feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}
+.feed::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#111}
+.reel .sc{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 18%,transparent 55%,rgba(0,0,0,.7) 88%)}
+
+/* üst */
+.top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 18px 0;pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.04em;display:inline-flex;align-items:center;gap:6px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.logo span{background:#fff;color:var(--ink);border-radius:7px;padding:0 6px;font-size:15px;text-shadow:none}
+.epchip{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--edge);border-radius:4px;padding:6px 10px}
+
+/* alt bilgi + aksiyonlar */
+.meta{position:absolute;left:18px;right:18px;bottom:calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:2}
+.cap{max-width:70%}
+.cap .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.cap h2{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:4px;white-space:pre-line;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.row{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.save{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:4px;font-size:15px;font-weight:500}
+.save svg{width:20px;height:20px}
+.save[aria-pressed="true"] svg path{fill:#fff}
+.save:hover{background:rgba(20,20,22,.6)}
+.tray{display:flex;gap:4px;padding:5px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tray::-webkit-scrollbar{display:none}
+.pt{position:relative;flex:none;width:70px;height:78px;background:#fff;border-radius:2px;overflow:hidden}
+.pt img{width:100%;height:100%;object-fit:contain;padding:6px}
+.pt:hover{outline:2px solid #fff;outline-offset:-2px}
+.pt.so img{opacity:.35}
+.pt .x{position:absolute;left:0;right:0;bottom:0;background:var(--ink);color:#fff;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-align:center;padding:2px 0}
+.pt.more{display:grid;place-items:center;background:rgba(255,255,255,.9);color:var(--ink);font-weight:700}
+.total{font-size:12px;font-weight:600;opacity:.9;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+
+/* yüzen menü */
+.nav{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;justify-content:space-between;height:64px;padding:6px;border-radius:99px;background:var(--nav);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);color:var(--ink);box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.nav a,.nav button{flex:1;height:52px;display:grid;place-items:center;border-radius:99px;position:relative}
+.nav .home{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.nav .on{background:rgba(255,255,255,.95);box-shadow:0 2px 8px -2px rgba(0,0,0,.2)}
+.nav svg{width:22px;height:22px}
+.nav .dot{position:absolute;top:10px;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:99px;background:var(--ink);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 4px}
+.nav .dot[hidden]{display:none}
+
+/* masaüstü okları */
+.arrows{position:fixed;right:max(16px,calc(50vw - min(50vw,50dvh * .56) - 70px));top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:10px;z-index:7}
+.arrows button{width:48px;height:48px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid var(--edge);display:grid;place-items:center}
+.arrows button:hover{background:rgba(255,255,255,.26)}
+@media (min-width:700px){.arrows{display:flex}}
+
+/* alt sayfa (ürün / ara / dolap) */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;width:100%;max-width:520px;transform:translate(-50%,105%);z-index:21;background:#fff;color:var(--ink);border-radius:22px 22px 0 0;max-height:86dvh;display:flex;flex-direction:column;transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+.sheet.on{transform:translate(-50%,0)}
+.sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px 8px}
+.grab{width:40px;height:4px;border-radius:9px;background:#d4d4d8;margin:8px auto 0}
+.sh-h h3{font-size:17px;font-weight:700;letter-spacing:-.01em}
+.sh-h small{display:block;font-size:12px;color:#666;font-weight:500}
+.xb{width:40px;height:40px;border-radius:99px;background:#f1f1f3;display:grid;place-items:center;flex:none}
+.sh-b{overflow-y:auto;padding:4px 16px 20px}
+.prod{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid #ececef}
+.prod:first-child{border-top:0}
+.prod.hl{animation:hl 1.2s ease-out}
+@keyframes hl{from{background:#f4f4f6}to{background:transparent}}
+.prod .im{width:88px;height:100px;background:#f6f6f7;border-radius:4px;overflow:hidden}
+.prod .im img{width:100%;height:100%;object-fit:contain;padding:8px}
+.prod .b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.prod .n{font-size:14px;color:#333;margin-top:2px}
+.prod .p{font-size:16px;font-weight:700;margin-top:6px}
+.prod .p s{font-size:12px;font-weight:500;color:#777;margin-left:6px;text-decoration:none}
+.go{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;margin-top:10px;background:var(--ink);color:#fff;border-radius:4px;font-size:14px;font-weight:600}
+.go:hover{background:#333}
+.shops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.shops a{font-size:12px;font-weight:600;border:1px solid #d8d8dc;border-radius:4px;padding:4px 8px}
+.shops a:hover{border-color:var(--ink)}
+.sold{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#f1f1f3;color:#555;border-radius:4px;padding:3px 7px;margin-top:6px}
+.sim{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#f6f6f7;border-radius:6px;padding:10px}
+.sim img{width:52px;height:60px;object-fit:contain;background:#fff;border-radius:3px}
+.sim small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#666}
+.sim a{margin-left:auto;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid #ececef;font-size:14px}
+.sum b{font-size:17px}
+
+.q{display:flex;align-items:center;gap:10px;background:#f1f1f3;border-radius:99px;padding:0 16px;height:48px;margin:0 16px 8px}
+.q input{flex:1;min-width:0;height:100%;font-size:16px;color:var(--ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 8px}
+.chips button{height:34px;padding:0 12px;border-radius:99px;background:#f1f1f3;font-size:13px;font-weight:600;color:var(--ink)}
+.chips button:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.gi{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#ddd}
+.gi img{width:100%;height:100%;object-fit:cover}
+.gi span{position:absolute;left:6px;right:6px;bottom:6px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7);line-height:1.2}
+.gi:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.empty{padding:30px 8px;text-align:center;color:#555}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+.toast{position:fixed;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-10px);background:#fff;color:var(--ink);font-size:14px;font-weight:600;border-radius:99px;padding:10px 16px;opacity:0;transition:.25s;z-index:30;pointer-events:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px 24px 120px;background:#0d0d0e}
+.end h2{font-size:22px}
+.end p{opacity:.75;max-width:280px}
+.end button{height:44px;padding:0 18px;border-radius:4px;background:#fff;color:var(--ink);font-weight:600}
+/* ===== WEB (≥1025px): büyük sahne + sağ cam panel ===== */
+.reel .bgb,.dp{display:none}
+@media (min-width:1025px){
+  .amb{display:none}
+  .stage{width:100%;box-shadow:none}
+  .reel .bgb{display:block;position:absolute;inset:-60px;width:calc(100% + 120px);height:calc(100% + 120px);object-fit:cover;filter:blur(48px) brightness(.5)}
+  .reel .sc{object-fit:contain;object-position:center!important;width:calc(100% - 460px);left:24px;right:auto}
+  .reel .shade{background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 14%,transparent 80%,rgba(0,0,0,.45))}
+  .meta{display:none}
+  .top{padding:20px 28px 0}
+  .epchip{margin-right:436px}
+  .dp{display:flex;flex-direction:column;position:absolute;top:24px;right:24px;bottom:24px;width:412px;z-index:3;background:rgba(18,18,20,.5);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+  .dp-h{padding:22px 22px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .dp-h .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+  .dp-h h2{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:6px 0 14px}
+  .dp-h .save{width:100%;justify-content:space-between}
+  .dp-l{flex:1;overflow-y:auto;padding:6px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+  .dpr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .dpr:last-child{border-bottom:0}
+  .dpr .im{width:84px;height:96px;background:#fff;border-radius:2px;overflow:hidden;position:relative}
+  .dpr .im img{width:100%;height:100%;object-fit:contain;padding:6px}
+  .dpr.so .im img{opacity:.35}
+  .dpr .b{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .dpr .n{font-size:14px;opacity:.85;margin-top:2px;line-height:1.3}
+  .dpr .p{font-size:16px;font-weight:700;margin-top:6px}
+  .dpr .p s{font-size:12px;font-weight:500;opacity:.6;margin-left:6px;text-decoration:none}
+  .dpr .go{background:#fff;color:var(--ink);height:36px;font-size:13px;margin-top:8px}
+  .dpr .go:hover{background:#e8e8ea}
+  .dpr .sold{background:rgba(255,255,255,.14);color:#fff}
+  .dpr .shops a{border-color:rgba(255,255,255,.3)}
+  .dpr .shops a:hover{border-color:#fff}
+  .dpr .sim{background:rgba(255,255,255,.08)}
+  .dpr .sim small{color:rgba(255,255,255,.7)}
+  .dp-f{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-top:1px solid rgba(255,255,255,.14);font-size:14px}
+  .dp-f b{font-size:18px}
+  .nav{left:calc((100% - 460px) / 2 + 24px);right:auto;transform:translateX(-50%);width:440px;bottom:24px}
+  .arrows{right:auto;left:calc(100% - 460px - 60px)}
+  .arrows button{background:rgba(0,0,0,.35)}
+  .end{padding-right:460px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="amb" id="amb" aria-hidden="true"></div>
+<div class="stage">
+  <header class="top">
+    <a class="logo" href="landing.html" aria-label="insane 3.5 ana sayfa">insane<span>3.5</span></a>
+    <span class="epchip" id="epchip"></span>
+  </header>
+  <main class="feed" id="feed" aria-label="Görünüm akışı"></main>
+  <nav class="nav" aria-label="Menü">
+    <a class="home" href="landing.html">Keşfet</a>
+    <button class="on" type="button" data-top aria-label="Akış" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M4 8v9M20 8v9"/><path d="m10.5 10 4 2.5-4 2.5z" fill="currentColor"/></svg></button>
+    <button type="button" data-open="ara" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6M3 12h4M3 17h6"/><circle cx="15" cy="12" r="5"/><path d="m19 16 3 3"/></svg></button>
+    <a href="ideal.html#dizi" aria-label="Diziler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4M8 21h8"/></svg></a>
+    <button type="button" data-open="dolap" aria-label="Dolabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="dot" id="dot" hidden></span></button>
+  </nav>
+</div>
+<div class="arrows" aria-hidden="false"><button type="button" data-step="-1" aria-label="Önceki görünüm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="m6 15 6-6 6 6"/></svg></button><button type="button" data-step="1" aria-label="Sonraki görünüm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg></button></div>
+
+<div class="scrim" id="scrim" data-close></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="grab" aria-hidden="true"></div><div id="shIn"></div></section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../site/data.js"></script>
+<script src="../site/db.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const IMG = (p) => (!p ? "" : /^(https?:|data:|blob:)/.test(p) ? p : "../site/" + p);
+  const TL = (n) => (n == null || isNaN(n) ? null : "₺" + Number(n).toLocaleString("tr-TR", { maximumFractionDigits: 2 }));
+  const one = (t) => String(t || "").replace(/\n/g, " ");
+  const safe = (u) => (typeof u === "string" && /^https?:\/\//i.test(u) ? u : null);
+  const store = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const heart = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>`;
+  const ext = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7M9 7h8v8"/></svg>`;
+  const xI = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
+
+  const LOOKS = (window.LOOKS || []).filter((l) => l && l.scene).slice().sort((a, b) => (+b.episode || 0) - (+a.episode || 0));
+  const byId = (id) => LOOKS.find((l) => l.id === id);
+  const total = (l) => { const ps = l.products || []; return ps.length && ps.every((p) => p.price != null && p.available !== false) ? ps.reduce((a, p) => a + +p.price, 0) : null; };
+  let saved = store.get("insane35:dolap", []), cur = null, lastFocus = null;
+  const feed = $("#feed"), sheet = $("#sheet"), shIn = $("#shIn"), scrim = $("#scrim");
+
+  /* ---------- akış ---------- */
+  function rowHTML(p, j, cls) {
+    const url = safe(p.url), so = p.available === false, sim = p.similar && (so || !url) ? p.similar : null, shops = (p.shops || []).filter((s) => safe(s.url));
+    return `<div class="${cls}${so ? " so" : ""}" id="${cls === "prod" ? "pr-" + j : ""}"><div class="im"><img src="${esc(IMG(p.image))}" alt="" loading="lazy"></div><div>
+      <p class="b">${esc(p.brand)}</p><p class="n">${esc(p.name)}</p>
+      ${so ? `<span class="sold">Stokta yok</span>` : `<p class="p">${TL(p.price) || "Fiyat belli değil"}${p.domain ? `<s>${esc(p.domain)}</s>` : ""}</p>`}
+      ${url && !so ? `<a class="go" href="${esc(url)}" target="_blank" rel="noopener sponsored">Mağazaya git ${ext}</a>` : ""}
+      ${shops.length ? `<div class="shops" aria-label="Nereden alabilirsin">${shops.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${esc(s.name)}${TL(s.price) ? " · " + TL(s.price) : ""}</a>`).join("")}</div>` : ""}
+    </div>${sim ? `<div class="sim"><img src="${esc(IMG(sim.image))}" alt="" loading="lazy"><div><small>Benzeri</small>${esc(sim.brand)} · ${TL(sim.price) || ""}</div>${safe(sim.url) ? `<a href="${esc(sim.url)}" target="_blank" rel="noopener sponsored">Mağazaya git</a>` : ""}</div>` : ""}</div>`;
+  }
+  function dpHTML(l) {
+    const t = total(l), on = saved.includes(l.id);
+    return `<aside class="dp" aria-label="Görünümdeki parçalar"><div class="dp-h"><p class="k">${l.episode}. bölüm · ${esc(l.series)} · ${(l.products || []).length} parça</p><h2>${esc(one(l.title))}</h2>
+      <button class="save" type="button" data-save="${esc(l.id)}" aria-pressed="${on}">${on ? "Kaydedildi" : "Görünümü kaydet"} ${heart}</button></div>
+      <div class="dp-l">${(l.products || []).map((p, j) => rowHTML(p, j, "dpr")).join("")}</div>
+      ${t ? `<div class="dp-f"><span>Görünümün tamamı</span><b>${TL(t)}</b></div>` : ""}</aside>`;
+  }
+  function reel(l, i) {
+    const ps = l.products || [], show = ps.slice(0, 4), more = ps.length - show.length, t = total(l), on = saved.includes(l.id);
+    return `<section class="reel" data-id="${esc(l.id)}" aria-label="${esc(one(l.title))}">
+      <img class="bgb" src="${esc(IMG(l.scene))}" alt="" aria-hidden="true" loading="lazy">
+      <img class="sc" src="${esc(IMG(l.scene))}" style="object-position:${esc(l.scenePosition || "50% 30%")}" alt="${esc(one(l.title))}, ${l.episode}. bölüm, ${esc(l.series)}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+      <div class="shade"></div>
+      ${dpHTML(l)}
+      <div class="meta">
+        <div class="cap"><p class="k">${l.episode}. bölüm · ${esc(l.series)}</p><h2>${esc(l.title)}</h2></div>
+        <div class="row">
+          <button class="save" type="button" data-save="${esc(l.id)}" aria-pressed="${on}">${on ? "Kaydedildi" : "Görünümü kaydet"} ${heart}</button>
+          <div class="tray" role="list" aria-label="Görünümdeki parçalar">${show.map((p, j) => `<button class="pt${p.available === false ? " so" : ""}" type="button" role="listitem" data-prod="${esc(l.id)}" data-i="${j}" aria-label="${esc(p.brand + " " + p.name + (p.available === false ? ", stokta yok" : TL(p.price) ? ", " + TL(p.price) : ""))}"><img src="${esc(IMG(p.image))}" alt="" loading="lazy">${p.available === false ? '<span class="x">Stokta yok</span>' : ""}</button>`).join("")}${more > 0 ? `<button class="pt more" type="button" data-prod="${esc(l.id)}" data-i="4" aria-label="${more} parça daha">+${more}</button>` : ""}</div>
+          <p class="total">${ps.length} parça${t ? " · " + TL(t) : ""}</p>
+        </div>
+      </div>
+    </section>`;
+  }
+  feed.innerHTML = LOOKS.map(reel).join("") + `<section class="reel end" aria-label="Akışın sonu"><h2>Hepsi bu kadar</h2><p>Yeni görünümler her bölümden sonra eklenir.</p><button type="button" data-top>Başa dön</button></section>`;
+
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.target.dataset.id) setCur(e.target.dataset.id); }), { root: feed, threshold: 0.6 });
+  $$(".reel[data-id]").forEach((r) => io.observe(r));
+  function setCur(id) {
+    if (cur === id) return; cur = id; const l = byId(id);
+    $("#epchip").textContent = `${l.episode}. bölüm`;
+    $("#amb").style.backgroundImage = `url("${IMG(l.scene)}")`;
+    history.replaceState(null, "", "#g=" + encodeURIComponent(id));
+  }
+  function go(id, smooth) { const el = feed.querySelector(`.reel[data-id="${CSS.escape(id)}"]`); if (el) feed.scrollTo({ top: el.offsetTop, behavior: smooth ? "smooth" : "auto" }); }
+  function step(d) { const rs = $$(".reel", feed), i = Math.round(feed.scrollTop / feed.clientHeight); const n = rs[Math.max(0, Math.min(rs.length - 1, i + d))]; if (n) feed.scrollTo({ top: n.offsetTop, behavior: "smooth" }); }
+
+  /* ---------- kaydet ---------- */
+  function syncSave() {
+    $$("[data-save]").forEach((b) => { const on = saved.includes(b.dataset.save); b.setAttribute("aria-pressed", on); b.innerHTML = (on ? "Kaydedildi " : "Görünümü kaydet ") + heart; });
+    const d = $("#dot"); d.hidden = !saved.length; d.textContent = saved.length;
+  }
+  function toggleSave(id) {
+    const on = saved.includes(id); saved = on ? saved.filter((x) => x !== id) : [...saved, id]; store.set("insane35:dolap", saved); syncSave();
+    toast(on ? "Dolaptan çıkarıldı" : "Dolabına kaydedildi");
+  }
+  let tt; function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+
+  /* ---------- alt sayfa ---------- */
+  function openSheet(html, focusSel) {
+    lastFocus = document.activeElement; shIn.innerHTML = html; sheet.classList.add("on"); scrim.classList.add("on");
+    setTimeout(() => { const f = focusSel ? $(focusSel, sheet) : $(".xb", sheet); f && f.focus(); }, 60);
+  }
+  function closeSheet() { sheet.classList.remove("on"); scrim.classList.remove("on"); lastFocus && lastFocus.focus && lastFocus.focus(); }
+  const head = (t, sub) => `<div class="sh-h"><div><h3 id="shT">${t}</h3>${sub ? `<small>${sub}</small>` : ""}</div><button class="xb" type="button" data-close aria-label="Kapat">${xI}</button></div>`;
+
+  function prodSheet(id, i) {
+    const l = byId(id), t = total(l);
+    const rows = (l.products || []).map((p, j) => rowHTML(p, j, "prod")).join("");
+    openSheet(head(esc(one(l.title)), `${l.episode}. bölüm · ${esc(l.series)} · ${(l.products || []).length} parça`) + `<div class="sh-b">${rows}</div>` + (t ? `<div class="sum"><span>Görünümün tamamı</span><b>${TL(t)}</b></div>` : ""));
+    const r = $("#pr-" + Math.min(i, (l.products || []).length - 1), sheet);
+    if (r && i > 0) { r.scrollIntoView({ block: "start" }); r.classList.add("hl"); }
+  }
+  function gridHTML(ls) { return ls.length ? `<div class="grid">${ls.map((l) => `<button class="gi" type="button" data-goto="${esc(l.id)}"><img src="${esc(IMG(l.scene))}" style="object-position:${esc(l.scenePosition || "50% 30%")}" alt="" loading="lazy"><span>${esc(one(l.title))}</span></button>`).join("")}</div>` : ""; }
+  function searchSheet() {
+    const cnt = {}; LOOKS.forEach((l) => (l.products || []).forEach((p) => (cnt[p.brand] = (cnt[p.brand] || 0) + 1)));
+    const brands = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 6).map((x) => x[0]);
+    openSheet(head("Ara") + `<label class="q"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Görünüm, marka veya parça ara</span><input id="qi" type="search" placeholder="Blazer, Zara, elbise…" autocomplete="off"></label>
+      <div class="chips">${["Blazer", "Elbise", "Ceket", ...brands].map((b) => `<button type="button" data-q="${esc(b)}">${esc(b)}</button>`).join("")}</div><div class="sh-b" id="qr">${gridHTML(LOOKS)}</div>`, "#qi");
+  }
+  function runQ(v) {
+    const q = v.trim().toLocaleLowerCase("tr"), r = !q ? LOOKS : LOOKS.filter((l) => [l.title, l.description, l.series, ...(l.products || []).flatMap((p) => [p.brand, p.name])].join(" ").toLocaleLowerCase("tr").includes(q));
+    $("#qr").innerHTML = r.length ? gridHTML(r) : `<p class="empty"><b>“${esc(v)}” için sonuç yok</b>Başka bir marka ya da parça adı dene.</p>`;
+  }
+  function dolapSheet() {
+    const ls = saved.slice().reverse().map(byId).filter(Boolean);
+    openSheet(head("Dolabım", `${ls.length} görünüm · sadece bu cihazda`) + `<div class="sh-b">${ls.length ? gridHTML(ls) : `<p class="empty"><b>Dolabın boş</b>Beğendiğin görünümde “Görünümü kaydet”e dokun; hepsi burada toplanır.</p>`}</div>`);
+  }
+
+  /* ---------- olaylar ---------- */
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("button,a,[data-close]"); if (!t) return;
+    if (t.dataset.close !== undefined) return closeSheet();
+    if (t.dataset.save) return toggleSave(t.dataset.save);
+    if (t.dataset.prod) return prodSheet(t.dataset.prod, +t.dataset.i);
+    if (t.dataset.open === "ara") return searchSheet();
+    if (t.dataset.open === "dolap") return dolapSheet();
+    if (t.dataset.q) { const qi = $("#qi"); qi.value = t.dataset.q; return runQ(qi.value); }
+    if (t.dataset.goto) { closeSheet(); return go(t.dataset.goto, false); }
+    if (t.dataset.step) return step(+t.dataset.step);
+    if (t.dataset.top !== undefined) { closeSheet(); return feed.scrollTo({ top: 0, behavior: "smooth" }); }
+  });
+  document.addEventListener("input", (e) => { if (e.target.id === "qi") runQ(e.target.value); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sheet.classList.contains("on")) return closeSheet();
+    if (sheet.classList.contains("on") || e.target.matches("input")) return;
+    if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); step(-1); }
+  });
+
+  syncSave();
+  const m = location.hash.match(/g=([^/&]+)/), start = m && byId(decodeURIComponent(m[1])) ? decodeURIComponent(m[1]) : LOOKS[0] && LOOKS[0].id;
+  if (start) { go(start, false); setCur(start); }
+})();
+</script>
+</body>
+</html>
