@@ -37,7 +37,7 @@ img{display:block}
 .top>*{pointer-events:auto}
 .logo{font-weight:800;font-size:21px;letter-spacing:-.04em;display:inline-flex;align-items:center;gap:6px;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .logo span{background:#fff;color:var(--ink);border-radius:7px;padding:0 6px;font-size:15px;text-shadow:none}
-.epchip{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--edge);border-radius:4px;padding:6px 10px}
+.epchip{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--edge);border-radius:999px;padding:6px 10px}
 
 /* alt bilgi + aksiyonlar */
 .meta{position:absolute;left:18px;right:18px;bottom:calc(104px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;z-index:2}
@@ -45,13 +45,13 @@ img{display:block}
 .cap .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .cap h2{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:4px;white-space:pre-line;text-shadow:0 1px 10px rgba(0,0,0,.4)}
 .row{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
-.save{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:4px;font-size:15px;font-weight:500}
+.save{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 14px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:999px;font-size:15px;font-weight:500}
 .save svg{width:20px;height:20px}
 .save[aria-pressed="true"] svg path{fill:#fff}
 .save:hover{background:rgba(20,20,22,.6)}
-.tray{display:flex;gap:4px;padding:5px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:4px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.tray{display:flex;gap:4px;padding:5px;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--edge);border-radius:24px;max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tray::-webkit-scrollbar{display:none}
-.pt{position:relative;flex:none;width:70px;height:78px;background:#fff;border-radius:2px;overflow:hidden}
+.pt{position:relative;flex:none;width:70px;height:78px;background:#fff;border-radius:20px;overflow:hidden}
 .pt img{width:100%;height:100%;object-fit:contain;padding:6px}
 .pt:hover{outline:2px solid #fff;outline-offset:-2px}
 .pt.so img{opacity:.35}
@@ -94,20 +94,20 @@ img{display:block}
 .prod:first-child{border-top:0}
 .prod.hl{animation:hl 1.2s ease-out}
 @keyframes hl{from{background:#f4f4f6}to{background:transparent}}
-.prod .im{width:88px;height:100px;background:#f6f6f7;border-radius:4px;overflow:hidden}
+.prod .im{width:88px;height:100px;background:#f6f6f7;border-radius:20px;overflow:hidden}
 .prod .im img{width:100%;height:100%;object-fit:contain;padding:8px}
 .prod .b{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .prod .n{font-size:14px;color:#333;margin-top:2px}
 .prod .p{font-size:16px;font-weight:700;margin-top:6px}
 .prod .p s{font-size:12px;font-weight:500;color:#777;margin-left:6px;text-decoration:none}
-.go{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;margin-top:10px;background:var(--ink);color:#fff;border-radius:4px;font-size:14px;font-weight:600}
+.go{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;margin-top:10px;background:var(--ink);color:#fff;border-radius:999px;font-size:14px;font-weight:600}
 .go:hover{background:#333}
 .shops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.shops a{font-size:12px;font-weight:600;border:1px solid #d8d8dc;border-radius:4px;padding:4px 8px}
+.shops a{font-size:12px;font-weight:600;border:1px solid #d8d8dc;border-radius:999px;padding:4px 8px}
 .shops a:hover{border-color:var(--ink)}
-.sold{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#f1f1f3;color:#555;border-radius:4px;padding:3px 7px;margin-top:6px}
-.sim{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#f6f6f7;border-radius:6px;padding:10px}
-.sim img{width:52px;height:60px;object-fit:contain;background:#fff;border-radius:3px}
+.sold{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#f1f1f3;color:#555;border-radius:999px;padding:3px 7px;margin-top:6px}
+.sim{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:#f6f6f7;border-radius:20px;padding:10px}
+.sim img{width:52px;height:60px;object-fit:contain;background:#fff;border-radius:20px}
 .sim small{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#666}
 .sim a{margin-left:auto;font-size:13px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .sum{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid #ececef;font-size:14px}
@@ -119,7 +119,7 @@ img{display:block}
 .chips button{height:34px;padding:0 12px;border-radius:99px;background:#f1f1f3;font-size:13px;font-weight:600;color:var(--ink)}
 .chips button:hover{outline:2px solid var(--ink);outline-offset:-2px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
-.gi{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#ddd}
+.gi{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#ddd}
 .gi img{width:100%;height:100%;object-fit:cover}
 .gi span{position:absolute;left:6px;right:6px;bottom:6px;font-size:11px;font-weight:600;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.7);line-height:1.2}
 .gi:hover{outline:2px solid var(--ink);outline-offset:-2px}
@@ -131,7 +131,7 @@ img{display:block}
 .end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px 24px 120px;background:#0d0d0e}
 .end h2{font-size:22px}
 .end p{opacity:.75;max-width:280px}
-.end button{height:44px;padding:0 18px;border-radius:4px;background:#fff;color:var(--ink);font-weight:600}
+.end button{height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ink);font-weight:600}
 /* ===== WEB (≥1025px): büyük sahne + sağ cam panel ===== */
 .reel .bgb,.dp{display:none}
 @media (min-width:1025px){
@@ -141,17 +141,45 @@ img{display:block}
   .reel .sc{object-fit:contain;object-position:center!important;width:calc(100% - 460px);left:24px;right:auto}
   .reel .shade{background:linear-gradient(to bottom,rgba(0,0,0,.4),transparent 14%,transparent 80%,rgba(0,0,0,.45))}
   .meta{display:none}
-  .top{padding:20px 28px 0}
-  .epchip{margin-right:436px}
-  .dp{display:flex;flex-direction:column;position:absolute;top:24px;right:24px;bottom:24px;width:412px;z-index:3;background:rgba(18,18,20,.5);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+  .top{padding:24px 28px 0;align-items:flex-start}
+  .epchip{margin-right:436px;display:none!important}
+  .dp{display:flex;flex-direction:column;position:absolute;top:24px;right:24px;bottom:24px;width:412px;z-index:3;background:rgba(18,18,20,.5);backdrop-filter:blur(22px) saturate(1.2);-webkit-backdrop-filter:blur(22px) saturate(1.2);border:1px solid var(--edge);border-radius:28px;overflow:hidden}
   .dp-h{padding:22px 22px 16px;border-bottom:1px solid rgba(255,255,255,.14)}
   .dp-h .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
-  .dp-h h2{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:6px 0 14px}
-  .dp-h .save{width:100%;justify-content:space-between}
+  .dp-h h2{font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:6px 0 0}
+  .dp-f .save{width:auto;height:36px;gap:8px;font-size:13px;border-radius:999px;padding:0 14px}
+  .dp-f .save svg{width:15px;height:15px}
+  .dp-l{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;align-content:start;padding:18px 16px 20px!important}
+  .dt{min-width:0;display:flex;flex-direction:column;gap:6px}
+  .dt-a{display:flex;flex-direction:column;gap:3px;color:#fff;border-radius:20px}
+  .dt-im{position:relative;display:block;aspect-ratio:4/5;background:#fff;border-radius:20px;overflow:hidden;margin-bottom:8px;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
+  .dt-im img{width:100%;height:100%;object-fit:contain;padding:14px}
+  a.dt-a:hover .dt-im{outline-color:var(--lime,#d7f75b)}
+  a.dt-a:hover .dt-go{background:var(--ink);color:#fff}
+  a.dt-a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .dt-go{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;background:#f2f2f0;color:var(--ink);display:grid;place-items:center;transition:background .15s,color .15s}
+  .dt-go svg{width:14px;height:14px}
+  .dt.so .dt-im img{opacity:.35}
+  .dt-so{position:absolute;left:8px;bottom:8px;font-style:normal;font-size:11px;font-weight:700;background:var(--ink);color:#fff;padding:5px 10px;border-radius:999px}
+  .dt-b{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75;padding:0 4px}
+  .dt-n{font-size:13px;line-height:1.3;padding:0 4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dt-p{font-size:15px;font-weight:700;padding:0 4px}
+  .dt-s{display:flex;flex-wrap:wrap;gap:4px;padding:0 4px}
+  .dt-s a{font-size:11px;padding:4px 9px;border:1px solid rgba(255,255,255,.3);border-radius:999px;color:#fff}
+  .dt-s a:hover{border-color:#fff}
+  .dt-sim{display:flex;flex-direction:column;gap:6px;margin-top:2px;padding:8px;border-radius:20px;background:#1f1f22;color:#fff;outline:2px solid transparent;outline-offset:-2px}
+  .dt-sim:hover{outline-color:var(--lime,#d7f75b)}
+  .dt-sim small{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;padding:0 4px}
+  .ds-r{display:flex;align-items:center;gap:10px;min-width:0}
+  .ds-r img{width:44px;height:52px;flex:none;object-fit:contain;background:#fff;border-radius:12px;padding:3px}
+  .ds-t{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:12px}
+  .ds-t b{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ds-t span{font-weight:700;font-size:13px;display:flex;align-items:center;gap:6px}
+  .ds-t i{font-style:normal;font-size:11px;font-weight:700;background:var(--lime,#d7f75b);color:var(--ink);border-radius:999px;padding:2px 7px}
   .dp-l{flex:1;overflow-y:auto;padding:6px 14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
   .dpr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:12px 8px;border-bottom:1px solid rgba(255,255,255,.1)}
   .dpr:last-child{border-bottom:0}
-  .dpr .im{width:84px;height:96px;background:#fff;border-radius:2px;overflow:hidden;position:relative}
+  .dpr .im{width:84px;height:96px;background:#fff;border-radius:20px;overflow:hidden;position:relative}
   .dpr .im img{width:100%;height:100%;object-fit:contain;padding:6px}
   .dpr.so .im img{opacity:.35}
   .dpr .b{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
@@ -166,7 +194,7 @@ img{display:block}
   .dpr .sim{background:rgba(255,255,255,.08)}
   .dpr .sim small{color:rgba(255,255,255,.7)}
   .dp-f{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-top:1px solid rgba(255,255,255,.14);font-size:14px}
-  .dp-f b{font-size:18px}
+  .dp-f b{font-size:18px;margin-left:6px}
   .nav{left:calc((100% - 460px) / 2 + 24px);right:auto;transform:translateX(-50%);width:440px;bottom:24px}
   .arrows{right:auto;left:calc(100% - 460px - 60px)}
   .arrows button{background:rgba(0,0,0,.35)}
@@ -186,39 +214,39 @@ img{display:block}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
 .sec-h h2{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .sec-h button{font-size:13px;font-weight:500;opacity:.8;text-decoration:underline;text-underline-offset:3px}
-.hero{position:relative;display:block;width:100%;aspect-ratio:3/4;margin-top:18px;border-radius:4px;overflow:hidden;text-align:left;background:#1a1a1c}
+.hero{position:relative;display:block;width:100%;aspect-ratio:3/4;margin-top:18px;border-radius:20px;overflow:hidden;text-align:left;background:#1a1a1c}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero .hg{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 45%,rgba(0,0,0,.8))}
 .hero .hc{position:absolute;left:16px;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px}
 .hero .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .hero b{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
 .hero .hp{display:flex;align-items:center;gap:4px;margin-top:6px}
-.hero .hp img{width:44px;height:50px;background:#fff;object-fit:contain;padding:3px;border-radius:2px}
+.hero .hp img{width:44px;height:50px;background:#fff;object-fit:contain;padding:3px;border-radius:20px}
 .hero .hp em{font-style:normal;font-size:12px;font-weight:600;margin-left:8px}
 .hero:hover,.lc:hover,.ser:hover{outline:2px solid #fff;outline-offset:-2px}
 .hrow{display:grid;grid-auto-flow:column;grid-auto-columns:42%;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .hrow::-webkit-scrollbar{display:none}
 .hrow>*{scroll-snap-align:start;min-width:0}
 .lgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.lc{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#1a1a1c;text-align:left}
+.lc{position:relative;display:block;width:100%;aspect-ratio:9/16;border-radius:20px;overflow:hidden;background:#1a1a1c;text-align:left}
 .lc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .lc .lb{position:absolute;left:0;right:0;bottom:0;padding:28px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));display:flex;flex-direction:column;gap:2px}
 .lc .lb b{font-size:13px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .lc .lb small{font-size:11px;opacity:.8}
 .gchips{display:flex;flex-wrap:wrap;gap:8px}
-.gchip{height:40px;padding:0 14px;border:1px solid var(--edge);background:var(--glass2);border-radius:4px;font-size:14px;font-weight:500}
+.gchip{height:40px;padding:0 14px;border:1px solid var(--edge);background:var(--glass2);border-radius:999px;font-size:14px;font-weight:500}
 .gchip small{opacity:.6;margin-left:4px;font-size:12px}
 .gchip:hover{border-color:#fff}
 .gchip.on{background:#fff;color:var(--ink);border-color:#fff}
 .eps{margin:16px 0}
-.sbox{display:flex;align-items:center;gap:10px;height:54px;margin:16px 0 12px;padding:0 16px;background:var(--glass2);border:1px solid var(--edge);border-radius:4px}
+.sbox{display:flex;align-items:center;gap:10px;height:54px;margin:16px 0 12px;padding:0 16px;background:var(--glass2);border:1px solid var(--edge);border-radius:999px}
 .sbox:focus-within{border-color:#fff}
 .sbox input{flex:1;min-width:0;height:100%;font-size:16px;color:#fff}
 .sbox input::placeholder{color:rgba(255,255,255,.55)}
 .slist{display:flex;flex-direction:column;gap:8px}
 .page>.in>.slist{margin-top:18px}
-.ser{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 8px;border:1px solid var(--edge);background:var(--glass2);border-radius:4px;text-align:left}
-.ser img,.ser .ph{width:72px;height:96px;border-radius:2px;object-fit:cover}
+.ser{display:grid;grid-template-columns:72px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:8px 14px 8px 8px;border:1px solid var(--edge);background:var(--glass2);border-radius:20px;text-align:left}
+.ser img,.ser .ph{width:72px;height:96px;border-radius:20px;object-fit:cover}
 .ser .ph{display:grid;place-items:center;background:rgba(255,255,255,.06);font-size:24px;font-weight:700;opacity:.5}
 .ser b{display:block;font-size:16px;font-weight:600}
 .ser small{display:block;font-size:12px;opacity:.7;margin-top:2px}
@@ -228,7 +256,7 @@ img{display:block}
 .pempty{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:56px 12px}
 .pempty b{font-size:18px}
 .pempty p{opacity:.7;max-width:300px}
-.wbtn{margin-top:8px;height:44px;padding:0 18px;background:#fff;color:var(--ink);border-radius:4px;font-weight:600}
+.wbtn{margin-top:8px;height:44px;padding:0 18px;background:#fff;color:var(--ink);border-radius:999px;font-weight:600}
 .nav .home{font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
 @media (min-width:700px){
   .hrow{grid-auto-columns:200px}
@@ -245,21 +273,56 @@ img{display:block}
   .stage.pg .nav{left:50%}
 }
 .nav .lbl{display:none}
-/* web: menü üst barda, logonun yanında, her sayfada aynı yerde */
+.nav .kic{display:none}
+/* web: TikTok gibi solda dikey menü; sahneyi kesmez */
 @media (min-width:1025px){
-  .nav,.stage.pg .nav{top:18px;bottom:auto;left:150px;right:auto;transform:none;width:auto;height:48px;padding:4px;gap:2px;background:rgba(18,18,20,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--edge);border-radius:4px;color:#fff;box-shadow:none}
-  .nav a,.nav button{flex:none;height:38px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:2px;font-size:14px;font-weight:500}
-  .nav svg{width:18px;height:18px}
-  .nav .home{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none}
+  .nav,.stage.pg .nav{top:84px;bottom:auto;left:16px;right:auto;transform:none;width:auto;height:auto;flex-direction:column;align-items:stretch;padding:0;gap:4px;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;border:0;border-radius:0;color:#fff;box-shadow:none}
+  .nav a,.nav button{flex:none;width:48px;height:48px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0;border-radius:999px;font-size:15px;font-weight:600}
+  .nav svg{width:22px;height:22px;flex:none}
+  .nav .home{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none}
   .nav .on{background:#fff;color:var(--ink);box-shadow:none}
-  .nav button:not(.on):hover{background:rgba(255,255,255,.12)}
-  .nav .dot{position:static;margin-left:2px;background:#fff;color:var(--ink)}
+  .nav button:not(.on):hover,.nav a:not(.on):hover{background:rgba(255,255,255,.12)}
+  .nav .dot{position:static;margin-left:auto;background:#fff;color:var(--ink)}
   .nav .on .dot{background:var(--ink);color:#fff}
-  .top{height:84px;align-items:center;padding-top:0}
-  .page{padding-top:100px}
-  .stage.pg .top{padding-bottom:0}
+  .nav .kic{display:block}.nav .ht{display:none}
+  .reel .sc{left:80px;width:calc(100% - 516px)}
+  .page{padding-left:96px}
 }
-@media (min-width:1280px){.nav .lbl{display:inline}}
+@media (min-width:1280px){
+  .nav .lbl{display:inline}
+  .nav .ht{display:inline}
+  .nav a,.nav button{width:176px;justify-content:flex-start;padding:0 14px}
+  .reel .sc{left:208px;width:calc(100% - 644px)}
+  .page{padding-left:224px}
+}
+/* web: TikTok tarzı görünüm — sağda sabit koyu sütun, ortada sahne, aralarında oklar */
+@media (min-width:1025px){
+  :root{--rw:clamp(400px,34vw,540px)}
+  .dp{top:0;right:0;bottom:0;width:var(--rw);background:#121212;border:0;border-left:1px solid rgba(255,255,255,.08);border-radius:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .dp-h{margin:16px 16px 0;padding:18px 20px;background:#1f1f22;border:0;border-radius:20px}
+  .dp-link{display:flex;align-items:center;flex:none;margin:12px 16px 0;height:40px;background:#1f1f22;border-radius:999px;overflow:hidden;font-size:13px}
+  .dp-link span{flex:1;min-width:0;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.65}
+  .dp-link button{height:100%;padding:0 16px;font-weight:600;border-left:1px solid rgba(255,255,255,.1)}
+  .dp-link button:hover{background:rgba(255,255,255,.08)}
+  .dp-tabs{display:flex;flex:none;margin:8px 16px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .dp-tabs button{flex:1;height:46px;font-size:14px;font-weight:600;opacity:.5;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .dp-tabs button[aria-selected=true]{opacity:1;border-color:#fff}
+  .dp-tabs button:hover{opacity:1}
+  .dp-l[hidden]{display:none!important}
+  .dp-e{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
+  .dx{position:relative;display:block;aspect-ratio:3/4;border-radius:20px;overflow:hidden;background:#1f1f22;text-align:left;outline:2px solid transparent;outline-offset:-2px}
+  .dx:hover{outline-color:#fff}
+  .dx img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .dx span{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.8));font-size:12px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .dp-none{grid-column:1/-1;font-size:14px;opacity:.6;padding:8px 4px}
+  .dp-f{border-top:1px solid rgba(255,255,255,.1)}
+  .reel .sc{left:80px;width:calc(100% - 80px - var(--rw) - 96px)}
+  .arrows{left:auto;right:calc(var(--rw) + 24px)}
+}
+@media (min-width:1280px){.reel .sc{left:208px;width:calc(100% - 208px - var(--rw) - 96px)}}
+.cats{margin:16px 0 14px}
+.cat-s{font-size:13px;opacity:.6;margin:0 0 12px}
+.stage.pg #dpx{display:none}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -271,12 +334,13 @@ img{display:block}
     <span class="epchip" id="epchip"></span>
   </header>
   <main class="feed" id="feed" aria-label="Görünüm akışı"></main>
+  <div id="dpx"></div>
   <section class="page" id="page" aria-live="polite"></section>
   <nav class="nav" aria-label="Menü">
-    <button class="home" type="button" data-view="kesfet">Keşfet</button>
+    <button class="home" type="button" data-view="kesfet"><svg class="kic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span class="ht">Keşfet</span></button>
     <button class="on" type="button" data-view="akis" aria-label="Akış" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="5" width="12" height="15" rx="2"/><path d="M4 8v9M20 8v9"/><path d="m10.5 10 4 2.5-4 2.5z" fill="currentColor"/></svg><span class="lbl">Akış</span></button>
     <button type="button" data-view="ara" aria-label="Ara"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h6M3 12h4M3 17h6"/><circle cx="15" cy="12" r="5"/><path d="m19 16 3 3"/></svg><span class="lbl">Ara</span></button>
-    <button type="button" data-view="diziler" aria-label="Diziler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="m8 2 4 4 4-4M8 21h8"/></svg><span class="lbl">Diziler</span></button>
+    <button type="button" data-view="diziler" aria-label="Kategoriler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg><span class="lbl">Kategoriler</span></button>
     <button type="button" data-view="dolap" aria-label="Dolabım"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="lbl">Dolabım</span><span class="dot" id="dot" hidden></span></button>
   </nav>
 </div>
@@ -312,7 +376,7 @@ img{display:block}
 
   /* ---------- akış ---------- */
   function rowHTML(p, j, cls) {
-    const url = safe(p.url), so = p.available === false, sim = p.similar && (so || !url) ? p.similar : null, shops = (p.shops || []).filter((s) => safe(s.url));
+    const url = safe(p.url), so = p.available === false, sim = [].concat(p.similar || [])[0] || null, shops = (p.shops || []).filter((s) => safe(s.url));
     return `<div class="${cls}${so ? " so" : ""}" id="${cls === "prod" ? "pr-" + j : ""}"><div class="im"><img src="${esc(IMG(p.image))}" alt="" loading="lazy"></div><div>
       <p class="b" lang="en">${esc(p.brand)}</p><p class="n">${esc(p.name)}</p>
       ${so ? `<span class="sold">Stokta yok</span>` : `<p class="p">${TL(p.price) || "Fiyat belli değil"}${p.domain ? `<s>${esc(p.domain)}</s>` : ""}</p>`}
@@ -320,12 +384,24 @@ img{display:block}
       ${shops.length ? `<div class="shops" aria-label="Nereden alabilirsin">${shops.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${esc(s.name)}${TL(s.price) ? " · " + TL(s.price) : ""}</a>`).join("")}</div>` : ""}
     </div>${sim ? `<div class="sim"><img src="${esc(IMG(sim.image))}" alt="" loading="lazy"><div><small>Benzeri</small>${esc(sim.brand)} · ${TL(sim.price) || ""}</div>${safe(sim.url) ? `<a href="${esc(sim.url)}" target="_blank" rel="noopener sponsored">Mağazaya git</a>` : ""}</div>` : ""}</div>`;
   }
+  function tileHTML(p) {
+    const url = safe(p.url), so = p.available === false, sims = [].concat(p.similar || []).filter((s) => safe(s.url)), shops = (p.shops || []).filter((s) => safe(s.url));
+    const live = url && !so, tag = live ? "a" : "div", attr = live ? ` href="${esc(url)}" target="_blank" rel="noopener sponsored" aria-label="${esc(p.brand)} ${esc(p.name)}, mağazaya git"` : "";
+    return `<div class="dt${so ? " so" : ""}"><${tag} class="dt-a"${attr}><span class="dt-im"><img src="${esc(IMG(p.image))}" alt="" loading="lazy">${so ? `<i class="dt-so">Stokta yok</i>` : ""}${live ? `<i class="dt-go" aria-hidden="true">${ext}</i>` : ""}</span>
+      <span class="dt-b" lang="en">${esc(p.brand)}</span><span class="dt-n">${esc(p.name)}</span><span class="dt-p">${so ? "" : TL(p.price) || "Fiyat yok"}</span></${tag}>
+      ${shops.length ? `<span class="dt-s">${shops.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener sponsored">${esc(s.name)}</a>`).join("")}</span>` : ""}
+      ${sims.map((s) => { const off = p.price && s.price && s.price < p.price ? Math.round((1 - s.price / p.price) * 100) : 0;
+        return `<a class="dt-sim" href="${esc(s.url)}" target="_blank" rel="noopener sponsored"><small>${off ? "Daha uygun benzeri" : "Benzeri"}</small><span class="ds-r"><img src="${esc(IMG(s.image))}" alt="" loading="lazy"><span class="ds-t"><b lang="en">${esc(s.brand)}</b><span>${TL(s.price) || ""}${off ? `<i>-%${off}</i>` : ""}</span></span></span></a>`; }).join("")}</div>`;
+  }
   function dpHTML(l) {
-    const t = total(l), on = saved.includes(l.id);
-    return `<aside class="dp" aria-label="Görünümdeki parçalar"><div class="dp-h"><p class="k">${l.episode}. bölüm · ${esc(l.series)} · ${(l.products || []).length} parça</p><h2>${esc(one(l.title))}</h2>
-      <button class="save" type="button" data-save="${esc(l.id)}" aria-pressed="${on}">${on ? "Kaydedildi" : "Görünümü kaydet"} ${heart}</button></div>
-      <div class="dp-l">${(l.products || []).map((p, j) => rowHTML(p, j, "dpr")).join("")}</div>
-      ${t ? `<div class="dp-f"><span>Görünümün tamamı</span><b>${TL(t)}</b></div>` : ""}</aside>`;
+    const t = total(l), on = saved.includes(l.id), ps = l.products || [], ex = LOOKS.filter((x) => x.id !== l.id && x.series === l.series && x.episode === l.episode);
+    const link = location.origin + location.pathname + "#g=" + l.id;
+    return `<aside class="dp" aria-label="Görünümdeki parçalar"><div class="dp-h"><p class="k">${l.episode}. bölüm · ${esc(l.series)} · ${(l.products || []).length} parça</p><h2>${esc(one(l.title))}</h2></div>
+      <div class="dp-link"><span>${esc(link)}</span><button type="button" data-copy="${esc(l.id)}">Bağlantıyı kopyala</button></div>
+      <div class="dp-tabs" role="tablist"><button type="button" role="tab" data-tab="p" aria-selected="true">Parçalar (${ps.length})</button><button type="button" role="tab" data-tab="e" aria-selected="false">Bu bölümden (${ex.length})</button></div>
+      <div class="dp-l" data-pane="p">${ps.map((p) => tileHTML(p)).join("")}</div>
+      <div class="dp-l dp-e" data-pane="e" hidden>${ex.length ? ex.map((x) => `<button class="dx" type="button" data-goto="${esc(x.id)}"><img src="${esc(IMG(x.scene))}" style="object-position:${esc(x.scenePosition || "50% 30%")}" alt="" loading="lazy"><span>${esc(one(x.title))}</span></button>`).join("") : `<p class="dp-none">Bu bölümden başka görünüm yok.</p>`}</div>
+      <div class="dp-f">${t ? `<span>Toplam <b>${TL(t)}</b></span>` : "<span></span>"}<button class="save" type="button" data-save="${esc(l.id)}" aria-pressed="${on}">${on ? "Kaydedildi" : "Kaydet"} ${heart}</button></div></aside>`;
   }
   function reel(l, i) {
     const ps = l.products || [], show = ps.slice(0, 4), more = ps.length - show.length, t = total(l), on = saved.includes(l.id);
@@ -333,7 +409,6 @@ img{display:block}
       <img class="bgb" src="${esc(IMG(l.scene))}" alt="" aria-hidden="true" loading="lazy">
       <img class="sc" src="${esc(IMG(l.scene))}" style="object-position:${esc(l.scenePosition || "50% 30%")}" alt="${esc(one(l.title))}, ${l.episode}. bölüm, ${esc(l.series)}" ${i < 2 ? 'fetchpriority="high"' : 'loading="lazy"'}>
       <div class="shade"></div>
-      ${dpHTML(l)}
       <div class="meta">
         <div class="row">
           <button class="save" type="button" data-save="${esc(l.id)}" aria-pressed="${on}">${on ? "Kaydedildi" : "Görünümü kaydet"} ${heart}</button>
@@ -351,6 +426,8 @@ img{display:block}
     if (cur === id) return; cur = id; const l = byId(id);
     $("#epchip").textContent = `${l.episode}. bölüm`;
     $("#amb").style.backgroundImage = `url("${IMG(l.scene)}")`;
+    $("#dpx").innerHTML = dpHTML(l);
+    $$("#dpx .dp > *").forEach((dpe) => dpe.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: "ease-out" }));
     if (view === "akis") history.replaceState(null, "", "#g=" + encodeURIComponent(id));
   }
   function go(id, smooth) { const el = feed.querySelector(`.reel[data-id="${CSS.escape(id)}"]`); if (el) feed.scrollTo({ top: el.offsetTop, behavior: smooth ? "smooth" : "auto" }); }
@@ -358,7 +435,7 @@ img{display:block}
 
   /* ---------- kaydet ---------- */
   function syncSave() {
-    $$("[data-save]").forEach((b) => { const on = saved.includes(b.dataset.save); b.setAttribute("aria-pressed", on); b.innerHTML = (on ? "Kaydedildi " : "Görünümü kaydet ") + heart; });
+    $$("[data-save]").forEach((b) => { const on = saved.includes(b.dataset.save); b.setAttribute("aria-pressed", on); b.innerHTML = (on ? "Kaydedildi " : b.closest(".dp-f") ? "Kaydet " : "Görünümü kaydet ") + heart; });
     const d = $("#dot"); d.hidden = !saved.length; d.textContent = saved.length;
     if (view === "dolap") renderPage();
   }
@@ -416,7 +493,14 @@ img{display:block}
       ? `<button class="ser" type="button" data-view="dizi" data-arg="${esc(s.slug)}"><img src="${esc(IMG(s.looks[0].scene))}" style="object-position:${esc(s.looks[0].scenePosition || "50% 30%")}" alt=""><span><b>${esc(s.name)}</b><small>${s.looks.length} görünüm · son bölüm ${s.looks[0].episode}</small></span><i aria-hidden="true">›</i></button>`
       : `<div class="ser soon"><span class="ph" aria-hidden="true">${esc(s.name.charAt(0))}</span><span><b>${esc(s.name)}</b><small>Yakında</small></span></div>`).join("")}</div>`;
   }
-  function dizilerHTML() { const a = SERIES.filter((s) => s.looks.length).length; return `<div class="in">${ph("Diziler", `${SERIES.length} dizi · ${a} tanesinde görünüm var`)}${serListHTML(99)}</div>`; }
+  const CATS = [["dizi", "Diziler"], ["film", "Filmler"], ["influencer", "Influencerlar"]];
+  function dizilerHTML() {
+    const c = CATS.some((x) => x[0] === vArg) ? vArg : "dizi", a = SERIES.filter((s) => s.looks.length).length;
+    const tabs = `<div class="gchips cats" role="tablist">${CATS.map(([k, n]) => `<button class="gchip${c === k ? " on" : ""}" type="button" role="tab" aria-selected="${c === k}" data-view="diziler" data-arg="${k}">${n}${k === "dizi" ? ` · ${SERIES.length}` : ""}</button>`).join("")}</div>`;
+    const body = c === "dizi" ? `<p class="cat-s">${SERIES.length} dizi · ${a} tanesinde görünüm var</p>${serListHTML(99)}`
+      : empty(c === "film" ? "Filmler yakında" : "Influencerlar yakında", c === "film" ? "Filmlerdeki kıyafetler eklenince burada listelenecek." : "Influencerların giydikleri eklenince burada listelenecek.", `<button class="wbtn" type="button" data-view="diziler" data-arg="dizi">Dizilere bak</button>`);
+    return `<div class="in">${ph("Kategoriler", "Diziler, filmler ve influencerlar")}${tabs}${body}</div>`;
+  }
   function diziHTML() {
     const [sl, epS] = String(vArg || "").split("~"), s = SERIES.find((x) => x.slug === sl);
     if (!s || !s.looks.length) return `<div class="in">${empty("Bu dizi henüz yok", "Görünümler eklenince burada olacak.", `<button class="wbtn" type="button" data-view="diziler">Dizilere dön</button>`)}</div>`;
@@ -455,6 +539,8 @@ img{display:block}
     const t = e.target.closest("button,a,[data-close]"); if (!t) return;
     if (t.dataset.close !== undefined) return closeSheet();
     if (t.dataset.save) return toggleSave(t.dataset.save);
+    if (t.dataset.tab) { const dp = t.closest(".dp"); dp.querySelectorAll("[data-tab]").forEach((b) => b.setAttribute("aria-selected", b === t)); dp.querySelectorAll("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== t.dataset.tab)); return; }
+    if (t.dataset.copy) { const u = location.origin + location.pathname + "#g=" + t.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Bağlantı kopyalandı"), () => toast(u)); return; }
     if (t.dataset.prod) return prodSheet(t.dataset.prod, +t.dataset.i);
     if (t.dataset.view) { e.preventDefault(); if (t.dataset.view === "akis" && view === "akis") return feed.scrollTo({ top: 0, behavior: "smooth" }); return show(t.dataset.view, t.dataset.arg); }
     if (t.dataset.q) { qv = qv === t.dataset.q && view === "ara" ? "" : t.dataset.q; if (view !== "ara") return show("ara"); const qi = $("#qi"); qi.value = qv; return runQ(); }
